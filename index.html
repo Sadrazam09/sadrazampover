@@ -12,6 +12,7 @@
       --text: #eef2f6;
       --muted: #9aa6b2;
       --accent: #c8a96e;
+      --danger: #ef4444;
     }
     * { box-sizing: border-box; }
     body {
@@ -20,6 +21,39 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
+      overflow-x: hidden;
+    }
+    /* Ekran sallanma (shake) animasyonu */
+    @keyframes shake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      10% { transform: translate(-12px, -8px) rotate(-1deg); }
+      20% { transform: translate(12px, 6px) rotate(1deg); }
+      30% { transform: translate(-10px, 8px) rotate(0deg); }
+      40% { transform: translate(10px, -6px) rotate(1deg); }
+      50% { transform: translate(-8px, -10px) rotate(-1deg); }
+      60% { transform: translate(8px, 6px) rotate(0deg); }
+      70% { transform: translate(-6px, 8px) rotate(-1deg); }
+      80% { transform: translate(6px, -4px) rotate(1deg); }
+      90% { transform: translate(-4px, -2px) rotate(0deg); }
+    }
+    .shaking {
+      animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+    /* Ani flaş efekti */
+    #flashOverlay {
+      position: fixed;
+      inset: 0;
+      background: white;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transition: opacity 0.08s ease-out;
+    }
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
     }
     .topbar {
       border-bottom: 1px solid var(--border);
@@ -27,6 +61,7 @@
       backdrop-filter: blur(8px);
       position: sticky;
       top: 0;
+      z-index: 10;
     }
     .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
     .nav {
@@ -38,12 +73,12 @@
       letter-spacing: 0.04em;
     }
     .brand { font-weight: 700; text-transform: uppercase; color: var(--accent); }
-    .hero { padding: 56px 0 36px; }
+    .hero { padding: 48px 0 28px; }
     .hero h1 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 42px); font-weight: 650; }
     .hero p { margin: 0; color: var(--muted); max-width: 640px; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 20px;
       padding: 16px 0 64px;
     }
@@ -51,10 +86,38 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 24px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 14px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .avatar-box {
+      width: 100%;
+      height: 200px;
+      border-radius: 10px;
+      background: radial-gradient(circle at center, #1e2631 0%, #0e1217 100%);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .avatar-box::after {
+      content: "İncelemek için tıkla";
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(11, 13, 16, 0.75);
+      padding: 3px 8px;
+      border-radius: 6px;
     }
     .tag {
       font-size: 11px;
@@ -62,6 +125,17 @@
       letter-spacing: 0.12em;
       color: var(--accent);
     }
+    .price-box {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      background: rgba(200, 169, 110, 0.08);
+      border: 1px solid rgba(200, 169, 110, 0.25);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+    .price-amount { font-size: 20px; font-weight: 800; color: var(--accent); }
+    .price-unit { font-size: 12px; color: var(--muted); }
     .meta { display: flex; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 12px; font-size: 13px; color: var(--muted); }
     button {
       margin-top: auto;
@@ -69,20 +143,24 @@
       color: #0b0d10;
       border: 0;
       border-radius: 8px;
-      padding: 11px 14px;
+      padding: 12px 14px;
       font-weight: 700;
       cursor: pointer;
+      transition: filter 0.15s;
     }
+    button:hover { filter: brightness(1.1); }
     dialog {
-      border: 1px solid var(--border);
+      border: 2px solid var(--danger);
       border-radius: 14px;
       background: var(--surface);
       color: var(--text);
       max-width: 440px;
       width: calc(100% - 32px);
       padding: 24px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(239, 68, 68, 0.35);
     }
-    dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.8); }
     .muted { color: var(--muted); font-size: 14px; }
     footer {
       border-top: 1px solid var(--border);
@@ -93,6 +171,9 @@
   </style>
 </head>
 <body>
+  <div id="flashOverlay"></div>
+  <canvas id="fxCanvas"></canvas>
+
   <div class="topbar">
     <div class="wrap nav">
       <span class="brand">Kraliyet Saha Bürosu</span>
@@ -105,39 +186,103 @@
       <h1>Maç Öncesi Disiplin &amp; Savunma Protokolü</h1>
       <p>
         Kadrosu dağılan, kalecisi geç kalan veya hakemle gereksiz tartışmaya giren ekipler için
-        birebir saha içi danışmanlık.
+        birebir saha içi danışmanlık. Fiyatlar KDV dahil olup saha kenarı teslimlidir.
       </p>
     </section>
 
     <section class="grid">
+      <!-- KART 1: LATIN GÖZLÜK -->
       <article class="card">
-        <span class="tag">Kıdemli Danışman</span>
+        <div class="avatar-box trigger-boom" data-name="LATİN GÖZLÜK" data-note="SİSTEM UYARISI: Gözlük camları parladı! 14.500 ₺ tutarındaki 'Saçma Sapan Taktik' faturası arkadaşlarına yansıtıldı.">
+          <!-- AI Tarzı Vektör Portre -->
+          <svg viewBox="0 0 200 180" width="180" height="162" aria-label="Latin Gözlük">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#c8a96e"/>
+                <stop offset="100%" stop-color="#6e542a"/>
+              </linearGradient>
+            </defs>
+            <!-- Omuzlar / Ceket -->
+            <path d="M35 180 C35 130 65 118 100 118 C135 118 165 130 165 180 Z" fill="#1b222c" stroke="#2d3848" stroke-width="2"/>
+            <path d="M85 118 L100 155 L115 118 Z" fill="#c8a96e"/>
+            <!-- Kafa -->
+            <ellipse cx="100" cy="72" rx="36" ry="44" fill="#d9b38c"/>
+            <!-- Saç -->
+            <path d="M64 62 C62 28 138 28 136 62 C130 42 70 42 64 62 Z" fill="#1f1a17"/>
+            <!-- Latin Gözlük -->
+            <rect x="68" y="60" width="28" height="18" rx="4" fill="#0b0d10" stroke="url(#g1)" stroke-width="3"/>
+            <rect x="104" y="60" width="28" height="18" rx="4" fill="#0b0d10" stroke="url(#g1)" stroke-width="3"/>
+            <line x1="96" y1="68" x2="104" y2="68" stroke="url(#g1)" stroke-width="3"/>
+            <line x1="74" y1="64" x2="82" y2="74" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+            <line x1="110" y1="64" x2="118" y2="74" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+            <!-- Bıyık & Ağız -->
+            <path d="M86 92 Q100 84 114 92" stroke="#1f1a17" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M90 98 Q100 105 110 98" stroke="#8a5a44" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+
+        <span class="tag">Kıdemli Danışman • AI Profil #01</span>
         <h2 style="margin:0;">Latin Gözlük</h2>
         <p class="muted" style="margin:0;">
           Yağmurda buğulanmayan çerçeveyle taç atışı stratejisi, rakip forvete Latince özdeyiş
           okuma ve "top çizgiyi geçti" itirazlarında soğukkanlı duruş.
         </p>
+
+        <div class="price-box">
+          <span class="price-amount">14.500 ₺</span>
+          <span class="price-unit">/ saat + yol masrafı</span>
+        </div>
+
         <div class="meta">
           <span>Uygunluk: 20:00 - 23:00</span>
-          <span>Ücret: 1 Kola</span>
+          <span>Kod: LG-2026</span>
         </div>
-        <button type="button" data-name="Latin Gözlük" data-note="Kadroya dahil edildi; yanına yedek mikrofiber bez alması istendi.">
+        <button type="button" class="trigger-boom" data-name="LATİN GÖZLÜK" data-note="SİSTEM UYARISI: Gözlük camları parladı! 14.500 ₺ tutarındaki 'Saçma Sapan Taktik' faturası arkadaşlarına yansıtıldı.">
           Brifing Talep Et
         </button>
       </article>
 
+      <!-- KART 2: KOCAAYAK -->
       <article class="card">
-        <span class="tag">Baş Stratejist</span>
+        <div class="avatar-box trigger-boom" data-name="KOCAAYAK" data-note="BOOM! 49 numara krampon masaya indi! 22.750 ₺ tutarındaki 'Acil Kramp' desteği aktif edildi.">
+          <!-- AI Tarzı Vektör Portre -->
+          <svg viewBox="0 0 200 180" width="180" height="162" aria-label="Kocaayak">
+            <!-- Gövde / Kürk -->
+            <path d="M25 180 C25 115 58 100 100 100 C142 100 175 115 175 180 Z" fill="#3b2f2f" stroke="#524242" stroke-width="2"/>
+            <!-- Kafa -->
+            <circle cx="100" cy="68" r="40" fill="#4a3b3b"/>
+            <ellipse cx="100" cy="76" rx="28" ry="22" fill="#8f725b"/>
+            <!-- Kaşlar & Gözler -->
+            <path d="M74 60 L94 64 M126 60 L106 64" stroke="#241b1b" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="84" cy="70" r="4" fill="#0b0d10"/>
+            <circle cx="116" cy="70" r="4" fill="#0b0d10"/>
+            <circle cx="85" cy="69" r="1.5" fill="#fff"/>
+            <circle cx="117" cy="69" r="1.5" fill="#fff"/>
+            <!-- Sırıtış -->
+            <path d="M84 86 Q100 94 116 86" stroke="#241b1b" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- Dev Altın Madalyon -->
+            <circle cx="100" cy="138" r="14" fill="#c8a96e" stroke="#6e542a" stroke-width="2"/>
+            <text x="100" y="143" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b0d10">49</text>
+          </svg>
+        </div>
+
+        <span class="tag">Baş Stratejist • AI Profil #02</span>
         <h2 style="margin:0;">Kocaayak</h2>
         <p class="muted" style="margin:0;">
           49 numara kramponla ceza sahası önünde psikolojik üstünlük, kale direği gölgesinde
           alan daraltma ve son dakikada "kramp girdi" taktiği.
         </p>
+
+        <div class="price-box">
+          <span class="price-amount">22.750 ₺</span>
+          <span class="price-unit">/ maçlık paket</span>
+        </div>
+
         <div class="meta">
           <span>Uygunluk: Hafta Sonu</span>
-          <span>Ücret: 2 Lahmacun</span>
+          <span>Kod: KA-4949</span>
         </div>
-        <button type="button" data-name="Kocaayak" data-note="Dosya açıldı; saha kenarına ekstra su bidonu bırakılması gerekiyor.">
+        <button type="button" class="trigger-boom" data-name="KOCAAYAK" data-note="BOOM! 49 numara krampon masaya indi! 22.750 ₺ tutarındaki 'Acil Kramp' desteği aktif edildi.">
           Brifing Talep Et
         </button>
       </article>
@@ -145,10 +290,11 @@
   </main>
 
   <dialog id="dlg">
-    <h3 id="dlgTitle" style="margin-top:0;"></h3>
-    <p id="dlgBody" class="muted"></p>
-    <form method="dialog" style="display:flex;justify-content:flex-end;margin-top:16px;">
-      <button type="submit">Tamam</button>
+    <h2 id="dlgTitle" style="margin-top:0;color:var(--danger);"></h2>
+    <p id="dlgBody" style="font-size:15px;line-height:1.6;"></p>
+    <p class="muted" style="font-size:12px;">(Şaka amaçlıdır — gerçek ücretlendirme yoktur.)</p>
+    <form method="dialog" style="display:flex;justify-content:center;margin-top:18px;">
+      <button type="submit">Tamam, Kalbim Yerine Geldi</button>
     </form>
   </dialog>
 
@@ -160,11 +306,103 @@
 
   <script>
     const dlg = document.getElementById("dlg");
-    document.querySelectorAll("button[data-name]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.getElementById("dlgTitle").textContent = btn.dataset.name;
-        document.getElementById("dlgBody").textContent = btn.dataset.note;
-        dlg.showModal();
+    const flash = document.getElementById("flashOverlay");
+    const canvas = document.getElementById("fxCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    // Kısa "patlama / bas" ses efekti (Web Audio API)
+    function playBoomSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ac = new AudioCtx();
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(160, ac.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(32, ac.currentTime + 0.35);
+        gain.gain.setValueAtTime(0.35, ac.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.38);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start();
+        osc.stop(ac.currentTime + 0.4);
+      } catch (e) {}
+    }
+
+    // Parçacık (patlama) efekti
+    let particles = [];
+    let animId = null;
+    function spawnExplosion(x, y) {
+      const colors = ["#ef4444", "#f59e0b", "#c8a96e", "#ffffff", "#fde047"];
+      for (let i = 0; i < 65; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 4 + Math.random() * 14;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: 4 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 1
+        });
+      }
+      if (!animId) animate();
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.life > 0.02);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.25;
+        p.life *= 0.94;
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      if (particles.length > 0) {
+        animId = requestAnimationFrame(animate);
+      } else {
+        animId = null;
+      }
+    }
+
+    document.querySelectorAll(".trigger-boom").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        // 1. Ses
+        playBoomSound();
+
+        // 2. Ani beyaz flaş
+        flash.style.opacity = "0.85";
+        setTimeout(() => { flash.style.opacity = "0"; }, 110);
+
+        // 3. Ekranı salla
+        document.body.classList.remove("shaking");
+        void document.body.offsetWidth;
+        document.body.classList.add("shaking");
+
+        // 4. Tıklanan yerden patlama parçacıkları
+        const x = e.clientX || window.innerWidth / 2;
+        const y = e.clientY || window.innerHeight / 2;
+        spawnExplosion(x, y);
+
+        // 5. Uyarı kutusunu aç
+        setTimeout(() => {
+          document.getElementById("dlgTitle").textContent = "💥 " + el.dataset.name;
+          document.getElementById("dlgBody").textContent = el.dataset.note;
+          dlg.showModal();
+        }, 120);
       });
     });
   </script>
