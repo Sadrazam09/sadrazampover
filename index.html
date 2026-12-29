@@ -3,51 +3,49 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kraliyet Halı Saha &amp; Taktik Danışmanlığı</title>
+  <title>Kraliyet Saha &amp; Protokol Bürosu</title>
   <style>
     :root {
-      --bg: #0b0d10;
-      --surface: #12161c;
-      --border: #242c37;
-      --text: #eef2f6;
-      --muted: #9aa6b2;
-      --accent: #c8a96e;
-      --danger: #ef4444;
+      --bg: #090b0e;
+      --surface: #11151b;
+      --surface-2: #171c24;
+      --border: #252d39;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #d4af6a;
+      --danger: #dc2626;
+      --ok: #16a34a;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.58;
       overflow-x: hidden;
     }
-    /* Ekran sallanma (shake) animasyonu */
     @keyframes shake {
       0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      10% { transform: translate(-12px, -8px) rotate(-1deg); }
-      20% { transform: translate(12px, 6px) rotate(1deg); }
-      30% { transform: translate(-10px, 8px) rotate(0deg); }
-      40% { transform: translate(10px, -6px) rotate(1deg); }
-      50% { transform: translate(-8px, -10px) rotate(-1deg); }
-      60% { transform: translate(8px, 6px) rotate(0deg); }
-      70% { transform: translate(-6px, 8px) rotate(-1deg); }
-      80% { transform: translate(6px, -4px) rotate(1deg); }
-      90% { transform: translate(-4px, -2px) rotate(0deg); }
+      12% { transform: translate(-14px, -9px) rotate(-1.2deg); }
+      24% { transform: translate(14px, 7px) rotate(1.2deg); }
+      36% { transform: translate(-12px, 9px) rotate(-0.6deg); }
+      48% { transform: translate(12px, -8px) rotate(0.9deg); }
+      60% { transform: translate(-9px, -6px) rotate(-0.7deg); }
+      72% { transform: translate(9px, 5px) rotate(0.5deg); }
+      84% { transform: translate(-5px, 3px) rotate(-0.3deg); }
     }
     .shaking {
-      animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+      animation: shake 0.44s cubic-bezier(.36,.07,.19,.97) both;
     }
-    /* Ani flaş efekti */
     #flashOverlay {
       position: fixed;
       inset: 0;
-      background: white;
+      background: #ffffff;
       opacity: 0;
       pointer-events: none;
       z-index: 9998;
-      transition: opacity 0.08s ease-out;
+      transition: opacity 0.09s ease-out;
     }
     #fxCanvas {
       position: fixed;
@@ -57,116 +55,295 @@
     }
     .topbar {
       border-bottom: 1px solid var(--border);
-      background: rgba(18, 22, 28, 0.9);
-      backdrop-filter: blur(8px);
+      background: rgba(17, 21, 27, 0.92);
+      backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
     .nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 64px;
-      font-size: 14px;
-      letter-spacing: 0.04em;
+      height: 66px;
+      font-size: 13px;
+      letter-spacing: 0.06em;
     }
-    .brand { font-weight: 700; text-transform: uppercase; color: var(--accent); }
-    .hero { padding: 48px 0 28px; }
-    .hero h1 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 42px); font-weight: 650; }
-    .hero p { margin: 0; color: var(--muted); max-width: 640px; }
+    .brand {
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.7);
+    }
+    .hero {
+      padding: 52px 0 30px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4.2vw, 44px);
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 15px;
+    }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-      padding: 16px 0 64px;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+      padding: 32px 0 64px;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      transition: transform 0.2s, border-color 0.2s;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
     }
-    .card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-    .avatar-box {
-      width: 100%;
-      height: 200px;
-      border-radius: 10px;
-      background: radial-gradient(circle at center, #1e2631 0%, #0e1217 100%);
-      border: 1px solid var(--border);
+    .media-trigger {
+      position: relative;
+      height: 245px;
+      background: radial-gradient(circle at 50% 25%, #232b38 0%, #0d1015 78%);
+      border-bottom: 1px solid var(--border);
       display: grid;
       place-items: center;
       cursor: pointer;
-      position: relative;
       overflow: hidden;
     }
-    .avatar-box::after {
-      content: "İncelemek için tıkla";
+    .media-trigger img.photo {
       position: absolute;
-      bottom: 8px;
-      right: 10px;
-      font-size: 11px;
-      color: var(--muted);
-      background: rgba(11, 13, 16, 0.75);
-      padding: 3px 8px;
-      border-radius: 6px;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
     }
-    .tag {
+    .status-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
       font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: rgba(9, 11, 14, 0.82);
+      border: 1px solid rgba(212, 175, 106, 0.45);
       color: var(--accent);
     }
-    .price-box {
+    .card-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+    .role {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 650;
+    }
+    .desc {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+    .specs {
+      list-style: none;
+      margin: 0;
+      padding: 12px 0 0;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .specs li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .specs strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .tariff {
       display: flex;
       align-items: baseline;
-      gap: 8px;
-      background: rgba(200, 169, 110, 0.08);
-      border: 1px solid rgba(200, 169, 110, 0.25);
-      padding: 8px 12px;
-      border-radius: 8px;
+      justify-content: space-between;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
     }
-    .price-amount { font-size: 20px; font-weight: 800; color: var(--accent); }
-    .price-unit { font-size: 12px; color: var(--muted); }
-    .meta { display: flex; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 12px; font-size: 13px; color: var(--muted); }
-    button {
+    .tariff .amount {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .tariff .sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    button.cta {
       margin-top: auto;
       background: var(--accent);
-      color: #0b0d10;
+      color: #090b0e;
       border: 0;
-      border-radius: 8px;
-      padding: 12px 14px;
+      border-radius: 9px;
+      padding: 12px 16px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: filter 0.15s;
     }
-    button:hover { filter: brightness(1.1); }
-    dialog {
-      border: 2px solid var(--danger);
+    button.cta:hover { filter: brightness(1.07); }
+
+    /* 9 Soruluk Gizlilik Sözleşmesi Penceresi */
+    dialog.nda-dialog {
+      border: 1px solid rgba(212, 175, 106, 0.55);
       border-radius: 14px;
       background: var(--surface);
       color: var(--text);
-      max-width: 440px;
-      width: calc(100% - 32px);
-      padding: 24px;
-      text-align: center;
-      box-shadow: 0 0 40px rgba(239, 68, 68, 0.35);
+      max-width: 620px;
+      width: calc(100% - 28px);
+      max-height: 88vh;
+      padding: 0;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
     }
-    dialog::backdrop { background: rgba(0, 0, 0, 0.8); }
-    .muted { color: var(--muted); font-size: 14px; }
+    dialog.nda-dialog::backdrop { background: rgba(0, 0, 0, 0.86); }
+    .nda-head {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .nda-code {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f87171;
+      margin-bottom: 4px;
+    }
+    .nda-head h2 { margin: 0; font-size: 18px; }
+    .nda-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+      max-height: 60vh;
+      display: grid;
+      gap: 10px;
+    }
+    .nda-q {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .nda-q-label {
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+    .nda-opts {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .nda-opts label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .nda-foot {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .nda-status {
+      font-size: 12.5px;
+      color: var(--muted);
+      min-height: 18px;
+    }
+    .nda-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-submit {
+      background: var(--danger);
+      color: #ffffff;
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-submit.signed {
+      background: var(--ok);
+    }
+
     footer {
       border-top: 1px solid var(--border);
-      padding: 24px 0 40px;
+      padding: 26px 0 42px;
       color: var(--muted);
       font-size: 12px;
+    }
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
     }
   </style>
 </head>
@@ -174,141 +351,209 @@
   <div id="flashOverlay"></div>
   <canvas id="fxCanvas"></canvas>
 
-  <div class="topbar">
+  <header class="topbar">
     <div class="wrap nav">
-      <span class="brand">Kraliyet Saha Bürosu</span>
-      <span>Bölge: Özel Maçlar</span>
+      <div class="brand">
+        <span class="dot"></span>
+        <span>Kraliyet Saha Bürosu</span>
+      </div>
+      <span style="color: var(--muted);">Bölge: Batı / Özel Kadro</span>
     </div>
-  </div>
+  </header>
 
   <main class="wrap">
     <section class="hero">
-      <h1>Maç Öncesi Disiplin &amp; Savunma Protokolü</h1>
+      <div class="eyebrow">Özel Operasyon &amp; Saha Refakati</div>
+      <h1>Maç Öncesi Disiplin ve Savunma Kadrosu</h1>
       <p>
-        Kadrosu dağılan, kalecisi geç kalan veya hakemle gereksiz tartışmaya giren ekipler için
-        birebir saha içi danışmanlık. Fiyatlar KDV dahil olup saha kenarı teslimlidir.
+        Yüksek tempolu karşılaşmalarda kadro dengesini koruyan, hakem baskısını yöneten ve
+        saha içi protokolü devralan kayıtlı uzmanlar. Tüm tarife tutarları KDV dâhildir.
       </p>
     </section>
 
     <section class="grid">
-      <!-- KART 1: LATIN GÖZLÜK -->
+      <!-- KART 1: MARCOS VALDES -->
       <article class="card">
-        <div class="avatar-box trigger-boom" data-name="LATİN GÖZLÜK" data-note="SİSTEM UYARISI: Gözlük camları parladı! 14.500 ₺ tutarındaki 'Saçma Sapan Taktik' faturası arkadaşlarına yansıtıldı.">
-          <!-- AI Tarzı Vektör Portre -->
-          <svg viewBox="0 0 200 180" width="180" height="162" aria-label="Latin Gözlük">
+        <div
+          class="media-trigger trigger-boom"
+          data-code="DOSYA #MV-014 • GİZLİLİK ONAYI GEREKLİ"
+          data-expert="Marcos Valdes"
+          data-tariff="18.500 ₺"
+        >
+          <span class="status-pill">Müsait</span>
+          <img class="photo" src="./marcos-valdes.jpg" alt="Marcos Valdes" onload="this.style.display='block'" onerror="this.remove()" />
+          <svg viewBox="0 0 360 245" width="360" height="245" role="img" aria-label="Marcos Valdes">
             <defs>
-              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#c8a96e"/>
-                <stop offset="100%" stop-color="#6e542a"/>
+              <linearGradient id="mvSuit" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1e293b" />
+                <stop offset="100%" stop-color="#0b1017" />
+              </linearGradient>
+              <linearGradient id="mvGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f3d59b" />
+                <stop offset="100%" stop-color="#9e7938" />
               </linearGradient>
             </defs>
-            <!-- Omuzlar / Ceket -->
-            <path d="M35 180 C35 130 65 118 100 118 C135 118 165 130 165 180 Z" fill="#1b222c" stroke="#2d3848" stroke-width="2"/>
-            <path d="M85 118 L100 155 L115 118 Z" fill="#c8a96e"/>
-            <!-- Kafa -->
-            <ellipse cx="100" cy="72" rx="36" ry="44" fill="#d9b38c"/>
-            <!-- Saç -->
-            <path d="M64 62 C62 28 138 28 136 62 C130 42 70 42 64 62 Z" fill="#1f1a17"/>
-            <!-- Latin Gözlük -->
-            <rect x="68" y="60" width="28" height="18" rx="4" fill="#0b0d10" stroke="url(#g1)" stroke-width="3"/>
-            <rect x="104" y="60" width="28" height="18" rx="4" fill="#0b0d10" stroke="url(#g1)" stroke-width="3"/>
-            <line x1="96" y1="68" x2="104" y2="68" stroke="url(#g1)" stroke-width="3"/>
-            <line x1="74" y1="64" x2="82" y2="74" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
-            <line x1="110" y1="64" x2="118" y2="74" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
-            <!-- Bıyık & Ağız -->
-            <path d="M86 92 Q100 84 114 92" stroke="#1f1a17" stroke-width="4" fill="none" stroke-linecap="round"/>
-            <path d="M90 98 Q100 105 110 98" stroke="#8a5a44" stroke-width="2" fill="none"/>
+            <circle cx="180" cy="112" r="82" fill="rgba(212,175,106,0.08)" />
+            <path d="M68 245 C80 176 125 152 180 152 C235 152 280 176 292 245 Z" fill="url(#mvSuit)" stroke="#334155" stroke-width="1.5" />
+            <polygon points="164,153 180,226 196,153" fill="#b91c1c" />
+            <path d="M150,152 L180,178 L210,152 L197,142 L163,142 Z" fill="#f8fafc" />
+            <ellipse cx="180" cy="100" rx="43" ry="53" fill="#cfa27a" />
+            <path d="M136,93 C136,38 224,38 224,93 C210,66 150,66 136,93 Z" fill="#111317" />
+            <path d="M144,86 L176,88 L173,106 L147,104 Z" fill="#090d14" stroke="url(#mvGold)" stroke-width="2.4" />
+            <path d="M184,88 L216,86 L213,104 L187,106 Z" fill="#090d14" stroke="url(#mvGold)" stroke-width="2.4" />
+            <line x1="176" y1="95" x2="184" y2="95" stroke="url(#mvGold)" stroke-width="2.4" />
+            <path d="M160,124 Q180,117 200,124" stroke="#111317" stroke-width="4" fill="none" stroke-linecap="round" />
+            <path d="M167,134 Q180,139 193,134" stroke="#7c4d3a" stroke-width="2.2" fill="none" stroke-linecap="round" />
           </svg>
         </div>
 
-        <span class="tag">Kıdemli Danışman • AI Profil #01</span>
-        <h2 style="margin:0;">Latin Gözlük</h2>
-        <p class="muted" style="margin:0;">
-          Yağmurda buğulanmayan çerçeveyle taç atışı stratejisi, rakip forvete Latince özdeyiş
-          okuma ve "top çizgiyi geçti" itirazlarında soğukkanlı duruş.
-        </p>
+        <div class="card-body">
+          <div class="role">Kıdemli Saha Danışmanı</div>
+          <h2>Marcos Valdes</h2>
+          <p class="desc">
+            Deplasman baskısında soğukkanlı duruş, yan hakem diyalogları ve duran top
+            organizasyonunda birebir yönlendirme.
+          </p>
 
-        <div class="price-box">
-          <span class="price-amount">14.500 ₺</span>
-          <span class="price-unit">/ saat + yol masrafı</span>
-        </div>
+          <ul class="specs">
+            <li><span>Referans</span><strong>#MV-014</strong></li>
+            <li><span>Saat Dilimi</span><strong>20:00 – 23:30</strong></li>
+            <li><span>Teslimat</span><strong>Saha Kenarı</strong></li>
+          </ul>
 
-        <div class="meta">
-          <span>Uygunluk: 20:00 - 23:00</span>
-          <span>Kod: LG-2026</span>
+          <div class="tariff">
+            <span class="amount">18.500 ₺</span>
+            <span class="sub">Saatlik tarife</span>
+          </div>
+
+          <button
+            type="button"
+            class="cta trigger-boom"
+            data-code="DOSYA #MV-014 • GİZLİLİK ONAYI GEREKLİ"
+            data-expert="Marcos Valdes"
+            data-tariff="18.500 ₺"
+          >
+            Dosyayı Aç
+          </button>
         </div>
-        <button type="button" class="trigger-boom" data-name="LATİN GÖZLÜK" data-note="SİSTEM UYARISI: Gözlük camları parladı! 14.500 ₺ tutarındaki 'Saçma Sapan Taktik' faturası arkadaşlarına yansıtıldı.">
-          Brifing Talep Et
-        </button>
       </article>
 
-      <!-- KART 2: KOCAAYAK -->
+      <!-- KART 2: BRAM VOSSEN -->
       <article class="card">
-        <div class="avatar-box trigger-boom" data-name="KOCAAYAK" data-note="BOOM! 49 numara krampon masaya indi! 22.750 ₺ tutarındaki 'Acil Kramp' desteği aktif edildi.">
-          <!-- AI Tarzı Vektör Portre -->
-          <svg viewBox="0 0 200 180" width="180" height="162" aria-label="Kocaayak">
-            <!-- Gövde / Kürk -->
-            <path d="M25 180 C25 115 58 100 100 100 C142 100 175 115 175 180 Z" fill="#3b2f2f" stroke="#524242" stroke-width="2"/>
-            <!-- Kafa -->
-            <circle cx="100" cy="68" r="40" fill="#4a3b3b"/>
-            <ellipse cx="100" cy="76" rx="28" ry="22" fill="#8f725b"/>
-            <!-- Kaşlar & Gözler -->
-            <path d="M74 60 L94 64 M126 60 L106 64" stroke="#241b1b" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="84" cy="70" r="4" fill="#0b0d10"/>
-            <circle cx="116" cy="70" r="4" fill="#0b0d10"/>
-            <circle cx="85" cy="69" r="1.5" fill="#fff"/>
-            <circle cx="117" cy="69" r="1.5" fill="#fff"/>
-            <!-- Sırıtış -->
-            <path d="M84 86 Q100 94 116 86" stroke="#241b1b" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <!-- Dev Altın Madalyon -->
-            <circle cx="100" cy="138" r="14" fill="#c8a96e" stroke="#6e542a" stroke-width="2"/>
-            <text x="100" y="143" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b0d10">49</text>
+        <div
+          class="media-trigger trigger-boom"
+          data-code="DOSYA #BV-049 • GİZLİLİK ONAYI GEREKLİ"
+          data-expert="Bram Vossen"
+          data-tariff="26.000 ₺"
+        >
+          <span class="status-pill">Son 1 Kontenjan</span>
+          <img class="photo" src="./bram-vossen.jpg" alt="Bram Vossen" onload="this.style.display='block'" onerror="this.remove()" />
+          <svg viewBox="0 0 360 245" width="360" height="245" role="img" aria-label="Bram Vossen">
+            <circle cx="180" cy="116" r="82" fill="rgba(212,175,106,0.06)" />
+            <path d="M58 245 C70 166 116 144 180 144 C244 144 290 166 302 245 Z" fill="#1f242d" stroke="#3b4352" stroke-width="1.5" />
+            <path d="M154,145 L180,188 L206,145 Z" fill="#d4af6a" />
+            <ellipse cx="180" cy="96" rx="46" ry="54" fill="#d9b69a" />
+            <path d="M134,82 C138,38 222,38 226,82 C208,62 152,62 134,82 Z" fill="#5c4632" />
+            <path d="M148,80 L171,84 M212,80 L189,84" stroke="#3b2c1e" stroke-width="4.5" stroke-linecap="round" />
+            <circle cx="160" cy="94" r="4.5" fill="#0f172a" />
+            <circle cx="200" cy="94" r="4.5" fill="#0f172a" />
+            <path d="M146,112 C146,144 214,144 214,112 C202,133 158,133 146,112 Z" fill="#5c4632" />
+            <rect x="148" y="182" width="64" height="24" rx="5" fill="#11151b" stroke="#d4af6a" stroke-width="1.5" />
+            <text x="180" y="199" text-anchor="middle" font-size="11.5" font-weight="700" fill="#d4af6a">VIP-049</text>
           </svg>
         </div>
 
-        <span class="tag">Baş Stratejist • AI Profil #02</span>
-        <h2 style="margin:0;">Kocaayak</h2>
-        <p class="muted" style="margin:0;">
-          49 numara kramponla ceza sahası önünde psikolojik üstünlük, kale direği gölgesinde
-          alan daraltma ve son dakikada "kramp girdi" taktiği.
-        </p>
+        <div class="card-body">
+          <div class="role">Baş Stratejist &amp; Savunma</div>
+          <h2>Bram Vossen</h2>
+          <p class="desc">
+            Ceza sahası önü alan kapatma, fiziksel temas üstünlüğü ve son dakikalarda
+            tempo düşürme protokolü.
+          </p>
 
-        <div class="price-box">
-          <span class="price-amount">22.750 ₺</span>
-          <span class="price-unit">/ maçlık paket</span>
-        </div>
+          <ul class="specs">
+            <li><span>Referans</span><strong>#BV-049</strong></li>
+            <li><span>Saat Dilimi</span><strong>Hafta Sonu</strong></li>
+            <li><span>Teslimat</span><strong>Tam Kadro</strong></li>
+          </ul>
 
-        <div class="meta">
-          <span>Uygunluk: Hafta Sonu</span>
-          <span>Kod: KA-4949</span>
+          <div class="tariff">
+            <span class="amount">26.000 ₺</span>
+            <span class="sub">Maç paketi</span>
+          </div>
+
+          <button
+            type="button"
+            class="cta trigger-boom"
+            data-code="DOSYA #BV-049 • GİZLİLİK ONAYI GEREKLİ"
+            data-expert="Bram Vossen"
+            data-tariff="26.000 ₺"
+          >
+            Dosyayı Aç
+          </button>
         </div>
-        <button type="button" class="trigger-boom" data-name="KOCAAYAK" data-note="BOOM! 49 numara krampon masaya indi! 22.750 ₺ tutarındaki 'Acil Kramp' desteği aktif edildi.">
-          Brifing Talep Et
-        </button>
       </article>
     </section>
   </main>
 
-  <dialog id="dlg">
-    <h2 id="dlgTitle" style="margin-top:0;color:var(--danger);"></h2>
-    <p id="dlgBody" style="font-size:15px;line-height:1.6;"></p>
-    <p class="muted" style="font-size:12px;">(Şaka amaçlıdır — gerçek ücretlendirme yoktur.)</p>
-    <form method="dialog" style="display:flex;justify-content:center;margin-top:18px;">
-      <button type="submit">Tamam, Kalbim Yerine Geldi</button>
+  <!-- 9 SORULUK GİZLİLİK SÖZLEŞMESİ -->
+  <dialog id="ndaDialog" class="nda-dialog">
+    <div class="nda-head">
+      <div>
+        <div id="ndaCode" class="nda-code"></div>
+        <h2 id="ndaTitle">Gizlilik ve Protokol Sözleşmesi (9 Madde)</h2>
+      </div>
+      <span id="ndaTariff" style="color:var(--accent);font-weight:700;font-size:15px;"></span>
+    </div>
+
+    <form id="ndaForm" method="dialog">
+      <div id="ndaQuestions" class="nda-body"></div>
+      <div class="nda-foot">
+        <div id="ndaStatus" class="nda-status">Devam etmek için 9 sorunun tamamını yanıtlayın.</div>
+        <div class="nda-actions">
+          <button type="button" id="ndaCancel" class="btn-ghost">İptal</button>
+          <button type="submit" id="ndaSubmit" class="btn-submit">Sözleşmeyi İmzala</button>
+        </div>
+      </div>
     </form>
   </dialog>
 
   <footer>
-    <div class="wrap">
-      Kurumsal parodi prototipi — gerçek ödeme, kayıt veya kişisel veri işleme yoktur.
+    <div class="wrap footer-row">
+      <span>Kraliyet Saha Bürosu • Operasyon Birimi</span>
+      <span>Ref: KSB-2026-TR</span>
     </div>
   </footer>
 
   <script>
-    const dlg = document.getElementById("dlg");
+    const NDA_QUESTIONS = [
+      "1. Uzman kimliği, dosya kodu ve saha brifingi üçüncü kişilerle paylaşılmayacak mı?",
+      "2. Karşılaşma öncesi veya sırasında ses/görüntü kaydı alınmayacağını kabul ediyor musunuz?",
+      "3. Talep edilen tarife ve provizyon tutarının tek taraflı iptal edilmeyeceğini onaylıyor musunuz?",
+      "4. Saha kenarı koordinasyon saatine en az 15 dakika önce hazır bulunacak mısınız?",
+      "5. Hakem ve rakip kadro ile iletişimde büro protokolü dışına çıkılmayacak mı?",
+      "6. Takım içi anlaşmazlıklarda son sözün görevli stratejiste ait olduğunu kabul ediyor musunuz?",
+      "7. Ekipman, krampon ve saha giriş kartı sorumluluğunun kadro kaptanında olduğunu onaylıyor musunuz?",
+      "8. Gizlilik ihlali durumunda dosya kaydının derhal askıya alınmasını kabul ediyor musunuz?",
+      "9. İşbu 9 maddelik gizlilik taahhüdünün elektronik onay ile yürürlüğe girdiğini onaylıyor musunuz?"
+    ];
+
+    const ndaDialog = document.getElementById("ndaDialog");
+    const ndaQuestionsEl = document.getElementById("ndaQuestions");
+    const ndaCodeEl = document.getElementById("ndaCode");
+    const ndaTitleEl = document.getElementById("ndaTitle");
+    const ndaTariffEl = document.getElementById("ndaTariff");
+    const ndaStatusEl = document.getElementById("ndaStatus");
+    const ndaForm = document.getElementById("ndaForm");
+    const ndaCancel = document.getElementById("ndaCancel");
+    const ndaSubmit = document.getElementById("ndaSubmit");
+
     const flash = document.getElementById("flashOverlay");
     const canvas = document.getElementById("fxCanvas");
     const ctx = canvas.getContext("2d");
+
+    let activeExpert = "";
+    let activeTariff = "";
 
     function resize() {
       canvas.width = window.innerWidth;
@@ -317,93 +562,137 @@
     window.addEventListener("resize", resize);
     resize();
 
-    // Kısa "patlama / bas" ses efekti (Web Audio API)
-    function playBoomSound() {
+    function playBoom() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         const ac = new AudioCtx();
         const osc = ac.createOscillator();
         const gain = ac.createGain();
         osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(160, ac.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(32, ac.currentTime + 0.35);
-        gain.gain.setValueAtTime(0.35, ac.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.38);
+        osc.frequency.setValueAtTime(185, ac.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(26, ac.currentTime + 0.36);
+        gain.gain.setValueAtTime(0.45, ac.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.4);
         osc.connect(gain);
         gain.connect(ac.destination);
         osc.start();
-        osc.stop(ac.currentTime + 0.4);
-      } catch (e) {}
+        osc.stop(ac.currentTime + 0.42);
+      } catch (_) {}
     }
 
-    // Parçacık (patlama) efekti
     let particles = [];
-    let animId = null;
-    function spawnExplosion(x, y) {
-      const colors = ["#ef4444", "#f59e0b", "#c8a96e", "#ffffff", "#fde047"];
-      for (let i = 0; i < 65; i++) {
+    let rafId = null;
+
+    function burst(x, y) {
+      const palette = ["#dc2626", "#f59e0b", "#d4af6a", "#ffffff", "#fb7185"];
+      for (let i = 0; i < 85; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = 4 + Math.random() * 14;
+        const speed = 4 + Math.random() * 16;
         particles.push({
           x, y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          size: 4 + Math.random() * 8,
-          color: colors[Math.floor(Math.random() * colors.length)],
+          r: 3 + Math.random() * 8,
+          color: palette[Math.floor(Math.random() * palette.length)],
           life: 1
         });
       }
-      if (!animId) animate();
+      if (!rafId) tick();
     }
 
-    function animate() {
+    function tick() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles = particles.filter(p => p.life > 0.02);
+      particles = particles.filter((p) => p.life > 0.02);
       for (const p of particles) {
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.25;
-        p.life *= 0.94;
+        p.vy += 0.28;
+        p.life *= 0.93;
         ctx.globalAlpha = p.life;
         ctx.fillStyle = p.color;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
       if (particles.length > 0) {
-        animId = requestAnimationFrame(animate);
+        rafId = requestAnimationFrame(tick);
       } else {
-        animId = null;
+        rafId = null;
       }
+    }
+
+    function buildNdaQuestions() {
+      ndaQuestionsEl.innerHTML = NDA_QUESTIONS.map((q, idx) => `
+        <div class="nda-q">
+          <div class="nda-q-label">${q}</div>
+          <div class="nda-opts">
+            <label><input type="radio" name="q${idx}" value="evet" required /> Evet, kabul ediyorum</label>
+            <label><input type="radio" name="q${idx}" value="hayir" required /> Hayır</label>
+          </div>
+        </div>
+      `).join("");
+      ndaSubmit.classList.remove("signed");
+      ndaSubmit.textContent = "Sözleşmeyi İmzala";
+      ndaStatusEl.textContent = "Devam etmek için 9 sorunun tamamını yanıtlayın.";
     }
 
     document.querySelectorAll(".trigger-boom").forEach((el) => {
       el.addEventListener("click", (e) => {
-        // 1. Ses
-        playBoomSound();
+        activeExpert = el.dataset.expert;
+        activeTariff = el.dataset.tariff;
 
-        // 2. Ani beyaz flaş
-        flash.style.opacity = "0.85";
+        playBoom();
+        flash.style.opacity = "0.95";
         setTimeout(() => { flash.style.opacity = "0"; }, 110);
 
-        // 3. Ekranı salla
         document.body.classList.remove("shaking");
         void document.body.offsetWidth;
         document.body.classList.add("shaking");
 
-        // 4. Tıklanan yerden patlama parçacıkları
         const x = e.clientX || window.innerWidth / 2;
         const y = e.clientY || window.innerHeight / 2;
-        spawnExplosion(x, y);
+        burst(x, y);
 
-        // 5. Uyarı kutusunu aç
         setTimeout(() => {
-          document.getElementById("dlgTitle").textContent = "💥 " + el.dataset.name;
-          document.getElementById("dlgBody").textContent = el.dataset.note;
-          dlg.showModal();
-        }, 120);
+          ndaCodeEl.textContent = el.dataset.code;
+          ndaTitleEl.textContent = `${activeExpert} — Gizlilik Sözleşmesi`;
+          ndaTariffEl.textContent = activeTariff;
+          buildNdaQuestions();
+          ndaDialog.showModal();
+        }, 140);
       });
+    });
+
+    ndaCancel.addEventListener("click", () => ndaDialog.close());
+
+    ndaForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(ndaForm);
+      let answered = 0;
+      let rejected = 0;
+
+      for (let i = 0; i < NDA_QUESTIONS.length; i++) {
+        const val = data.get(`q${i}`);
+        if (val) answered++;
+        if (val === "hayir") rejected++;
+      }
+
+      if (answered < NDA_QUESTIONS.length) {
+        ndaStatusEl.textContent = `Eksik yanıt: ${answered}/9 madde işaretlendi.`;
+        return;
+      }
+
+      if (rejected > 0) {
+        ndaStatusEl.style.color = "#f87171";
+        ndaStatusEl.textContent = `Reddedilen ${rejected} madde var. Dosya onaylanamadı.`;
+        return;
+      }
+
+      ndaStatusEl.style.color = "#4ade80";
+      ndaStatusEl.textContent = `9/9 madde onaylandı. ${activeExpert} (${activeTariff}) için kayıt kuyruğa alındı.`;
+      ndaSubmit.classList.add("signed");
+      ndaSubmit.textContent = "Onaylandı";
     });
   </script>
 </body>
