@@ -3,19 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atelier Privé — Özel Partner Seçimi</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121620'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23d4af37'/%3E%3C/svg%3E" />
+  <title>Atelier Privé — Özel Partner Seçimi &amp; Gizlilik Protokolü</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121722'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23d4af37'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #090b10;
-      --surface: #121722;
-      --surface-2: #182030;
-      --line: #2b354b;
+      --bg: #080a0f;
+      --surface: #111622;
+      --surface-2: #171f2f;
+      --surface-3: #1d273b;
+      --line: #2a354d;
       --gold: #d4af37;
       --gold-soft: rgba(212, 175, 55, 0.16);
-      --text: #f3f6fb;
-      --muted: #9aa6bc;
+      --text: #f4f7fc;
+      --muted: #9aa7bf;
       --ok: #2ec4b6;
+      --warn: #f59e0b;
     }
 
     * { box-sizing: border-box; }
@@ -25,8 +27,8 @@
       min-height: 100%;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 20% 10%, rgba(212, 175, 55, 0.12), transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(65, 105, 225, 0.14), transparent 45%),
+        radial-gradient(circle at 15% 12%, rgba(212, 175, 55, 0.14), transparent 42%),
+        radial-gradient(circle at 86% 84%, rgba(46, 196, 182, 0.12), transparent 45%),
         var(--bg);
       color: var(--text);
     }
@@ -38,31 +40,35 @@
     }
 
     header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 18px 28px;
+      padding: 16px 28px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(9, 11, 16, 0.78);
-      backdrop-filter: blur(10px);
+      background: rgba(8, 10, 15, 0.84);
+      backdrop-filter: blur(12px);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
       font-size: 14px;
     }
 
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 14px var(--gold);
+    .brand-num {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.35);
     }
 
     .header-actions {
@@ -76,12 +82,16 @@
       color: var(--text);
       border: 1px solid var(--line);
       border-radius: 999px;
-      padding: 8px 14px;
+      padding: 8px 15px;
       font-size: 13px;
       cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .ghost-btn:hover { border-color: var(--gold); }
+    .ghost-btn:hover {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.08);
+    }
 
     main {
       flex: 1;
@@ -90,144 +100,21 @@
       padding: 28px 16px;
     }
 
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      background: rgba(4, 6, 10, 0.78);
-      backdrop-filter: blur(6px);
-    }
-
-    .backdrop[hidden] { display: none; }
-
-    .modal {
-      width: min(820px, 100%);
-      max-height: 92vh;
-      overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 26px;
-      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.65);
-    }
-
-    .kicker {
-      color: var(--gold);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-
-    h1 { margin: 8px 0 6px; font-size: clamp(24px, 3.2vw, 32px); }
-    h2 { margin: 8px 0 10px; font-size: 22px; }
-    .lead { margin: 0; color: var(--muted); line-height: 1.5; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
-      margin-top: 22px;
-    }
-
-    .partner-card {
-      width: 100%;
-      text-align: left;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 18px;
-      color: var(--text);
-      cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .partner-card:hover,
-    .partner-card:focus-visible {
-      outline: none;
-      transform: translateY(-2px);
-      border-color: var(--gold);
-      box-shadow: 0 12px 32px rgba(212, 175, 55, 0.14);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .avatar {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 18px;
-      color: #111;
-      background: linear-gradient(135deg, var(--gold), #f5df8a);
-      flex: none;
-    }
-
-    .avatar.vip {
-      background: linear-gradient(135deg, #fff0b3, var(--gold), #9c7412);
-    }
-
-    .partner-name { font-size: 19px; font-weight: 700; }
-    .partner-rate { margin-top: 4px; color: var(--muted); font-size: 13px; }
-
-    .pill {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: var(--gold-soft);
-      color: var(--gold);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-    }
-
-    .nda-panel[hidden] { display: none; }
-
-    .nda-list {
-      margin: 14px 0 20px;
-      padding-left: 22px;
-      display: grid;
-      gap: 8px;
-      color: #dce3f0;
-      line-height: 1.5;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .primary-btn {
-      background: var(--gold);
-      color: #10131a;
-      border: 0;
-      border-radius: 10px;
-      padding: 12px 18px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .primary-btn:hover { filter: brightness(1.06); }
-
     .summary-card {
-      width: min(760px, 100%);
+      width: min(860px, 100%);
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 28px;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .status-badge {
@@ -242,6 +129,226 @@
       background: rgba(46, 196, 182, 0.12);
       border: 1px solid rgba(46, 196, 182, 0.35);
     }
+
+    .dossier-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .meta-box {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .meta-val {
+      margin-top: 6px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(3, 5, 9, 0.82);
+      backdrop-filter: blur(7px);
+    }
+
+    .backdrop[hidden] { display: none; }
+
+    .modal {
+      width: min(900px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 32px 100px rgba(0, 0, 0, 0.72);
+    }
+
+    .kicker {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1 { margin: 8px 0 8px; font-size: clamp(24px, 3.2vw, 33px); }
+    h2 { margin: 8px 0 10px; font-size: 22px; }
+    .lead { margin: 0; color: var(--muted); line-height: 1.55; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .partner-card {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .partner-card:hover,
+    .partner-card:focus-visible {
+      outline: none;
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 14px 36px rgba(212, 175, 55, 0.16);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .slot-no {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 19px;
+      color: #10131a;
+      background: linear-gradient(135deg, var(--gold), #f6e294);
+      flex: none;
+    }
+
+    .avatar.vip {
+      background: linear-gradient(135deg, #fff2bf, var(--gold), #9a7010);
+    }
+
+    .partner-name { font-size: 20px; font-weight: 800; }
+    .partner-rate { margin-top: 4px; color: var(--muted); font-size: 13px; }
+
+    .specs {
+      margin: 14px 0 0;
+      padding: 12px 0 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      color: #cfd7e6;
+    }
+
+    .nda-panel[hidden] { display: none; }
+
+    .nda-list {
+      margin: 16px 0 18px;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .nda-item {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 12px;
+      align-items: start;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      line-height: 1.5;
+      color: #e3e9f4;
+    }
+
+    .nda-no {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-radius: 8px;
+      padding: 4px 0;
+      text-align: center;
+    }
+
+    .consent-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-3);
+      border: 1px solid var(--line);
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .primary-btn {
+      background: var(--gold);
+      color: #10131a;
+      border: 0;
+      border-radius: 11px;
+      padding: 12px 20px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: filter 0.15s ease, opacity 0.15s ease;
+    }
+
+    .primary-btn:hover:not(:disabled) { filter: brightness(1.06); }
+    .primary-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     #burstCanvas {
       position: fixed;
@@ -259,22 +366,45 @@
   <div class="page">
     <header>
       <div class="brand">
-        <span class="brand-dot"></span>
+        <span class="brand-num">PROT-09</span>
         <span>ATELIER PRIVÉ</span>
       </div>
       <div class="header-actions">
-        <button type="button" class="ghost-btn" id="reopenPickerBtn">Partner Seç</button>
+        <button type="button" class="ghost-btn" id="reopenPickerBtn">Partner Seç (#01 / #02)</button>
       </div>
     </header>
 
     <main>
       <section class="summary-card" id="sessionView">
-        <div class="status-badge">Gizli Erişim Aktif</div>
+        <div class="status-row">
+          <div class="status-badge" id="statusBadge">Gizli Erişim Hazır</div>
+          <div class="dossier-code" id="dossierCode">Dosya No: AP-2026-000</div>
+        </div>
         <h1>Seçkin Davet &amp; Protokol Masası</h1>
         <p class="lead" id="sessionText">
-          Henüz bir partner seçilmedi. Devam etmek için seçim penceresinden profil belirleyin.
+          Henüz bir partner seçilmedi. Kadro numarasını seçerek burst tepkisini başlatabilir ve 9 maddelik gizlilik protokolüne geçebilirsin.
         </p>
-        <div class="actions" style="margin-top: 20px;">
+
+        <div class="meta-grid">
+          <div class="meta-box">
+            <div class="meta-label">Seçili Kadro No</div>
+            <div class="meta-val" id="metaSlot">—</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Partner &amp; Seviye</div>
+            <div class="meta-val" id="metaPartner">—</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Tarife / Kontenjan</div>
+            <div class="meta-val" id="metaRate">—</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">NDA Durumu</div>
+            <div class="meta-val" id="metaNda">0 / 9 Onaylandı</div>
+          </div>
+        </div>
+
+        <div class="actions" style="margin-top: 22px;">
           <button type="button" class="primary-btn" id="openPickerBtn">Partner Kadrosunu Aç</button>
         </div>
       </section>
@@ -284,14 +414,25 @@
   <div class="backdrop" id="pickerBackdrop" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
     <div class="modal">
       <div id="pickerStep">
-        <div class="kicker">Atelier Privé · Gizli Erişim</div>
+        <div class="kicker">Atelier Privé · Gizli Erişim · Adım 1/2</div>
         <h1 id="pickerTitle">Partner Seç</h1>
         <p class="lead">
-          Özel davet ve akşam refakati için uygun kadro profilini seçin. Seçim anında protokol tepkisi tetiklenir ve 9 maddelik gizlilik sözleşmesi açılır.
+          Özel davet ve akşam refakati için kadro numarasını seçin. Seçim anında çok katmanlı burst tepkisi çalışır ve numaralı 9 maddelik gizlilik sözleşmesi açılır.
         </p>
 
         <div class="grid" id="partnerGrid">
-          <button type="button" class="partner-card" data-partner="Arda Yılmaz" data-tier="Akşam & Gala Partneri" data-rate="18.500 $ / saat · Özel Davet">
+          <button
+            type="button"
+            class="partner-card"
+            data-slot="#01"
+            data-partner="Arda Yılmaz"
+            data-tier="Akşam & Gala Partneri"
+            data-rate="18.500 $ / saat · Özel Davet"
+          >
+            <div class="card-head">
+              <span class="slot-no">KADRO #01</span>
+              <span class="dossier-code">REF-AY-101</span>
+            </div>
             <div class="card-top">
               <div class="avatar">AY</div>
               <div>
@@ -299,10 +440,24 @@
                 <div class="partner-rate">18.500 $ / saat · Özel Davet</div>
               </div>
             </div>
-            <span class="pill">Akşam &amp; Gala Partneri</span>
+            <div class="specs">
+              <div>1. Kapsam: Gala, özel masa ve akşam protokolü</div>
+              <div>2. Gizlilik: 9 maddelik NDA zorunlu</div>
+            </div>
           </button>
 
-          <button type="button" class="partner-card" data-partner="Obrobsu Alperen" data-tier="VIP Refakat & Protokol" data-rate="32.000 $ / gece · VIP Kontenjan">
+          <button
+            type="button"
+            class="partner-card"
+            data-slot="#02"
+            data-partner="Obrobsu Alperen"
+            data-tier="VIP Refakat & Protokol"
+            data-rate="32.000 $ / gece · VIP Kontenjan"
+          >
+            <div class="card-head">
+              <span class="slot-no">KADRO #02 · VIP</span>
+              <span class="dossier-code">REF-OA-202</span>
+            </div>
             <div class="card-top">
               <div class="avatar vip">OA</div>
               <div>
@@ -310,28 +465,39 @@
                 <div class="partner-rate">32.000 $ / gece · VIP Kontenjan</div>
               </div>
             </div>
-            <span class="pill">VIP Kontenjan</span>
+            <div class="specs">
+              <div>1. Kapsam: VIP kontenjan, kapalı davet ve tam gece</div>
+              <div>2. Gizlilik: 9 maddelik NDA zorunlu</div>
+            </div>
           </button>
         </div>
       </div>
 
       <div class="nda-panel" id="ndaStep" hidden>
         <div class="kicker" id="selectedPartnerMeta"></div>
-        <h2>9 Maddelik Gizlilik Sözleşmesi (NDA)</h2>
-        <ol class="nda-list">
-          <li>Görüşme ve davet detayları üçüncü taraflarla paylaşılmaz.</li>
-          <li>Konum, saat ve refakat bilgileri kayıt altına alınmaz.</li>
-          <li>Profil kimlikleri ve takma adlar dış platformlara aktarılmaz.</li>
-          <li>Ücretlendirme ve kontenjan şartları taraflar arasında gizlidir.</li>
-          <li>Davet süresince sesli veya görüntülü kayıt alınmaz.</li>
-          <li>Sosyal medya paylaşımlarında ima, etiket veya konum verilmez.</li>
-          <li>İptal ve erteleme talepleri şifreli kanal üzerinden iletilir.</li>
-          <li>Sözleşme ihlalinde erişim yetkisi derhal sonlandırılır.</li>
-          <li>Onay butonuna basılması tüm maddelerin kabulü sayılır.</li>
+        <h2>9 Maddelik Gizlilik Sözleşmesi (NDA) · Adım 2/2</h2>
+        <p class="lead">Devam etmek için tüm numaralı maddeleri inceleyip onay kutusunu işaretleyin.</p>
+
+        <ol class="nda-list" id="ndaList">
+          <li class="nda-item"><span class="nda-no">01</span><span>Görüşme, masa ve davet detayları üçüncü taraflarla paylaşılmaz.</span></li>
+          <li class="nda-item"><span class="nda-no">02</span><span>Konum, saat ve refakat bilgileri kalıcı kayıt altına alınmaz.</span></li>
+          <li class="nda-item"><span class="nda-no">03</span><span>Profil kimlikleri, kodlar ve takma adlar dış platformlara aktarılmaz.</span></li>
+          <li class="nda-item"><span class="nda-no">04</span><span>Ücretlendirme, saatlik/gecelik tarife ve kontenjan şartları gizlidir.</span></li>
+          <li class="nda-item"><span class="nda-no">05</span><span>Davet süresince sesli, görüntülü veya ekran kaydı alınmaz.</span></li>
+          <li class="nda-item"><span class="nda-no">06</span><span>Sosyal medya paylaşımlarında ima, etiket veya konum verilmez.</span></li>
+          <li class="nda-item"><span class="nda-no">07</span><span>İptal, erteleme ve güzergah değişiklikleri kapalı kanaldan iletilir.</span></li>
+          <li class="nda-item"><span class="nda-no">08</span><span>Sözleşme ihlalinde erişim ve protokol yetkisi derhal sonlandırılır.</span></li>
+          <li class="nda-item"><span class="nda-no">09</span><span>Onay butonuna basılması tüm 9 maddenin kabulü sayılır.</span></li>
         </ol>
+
+        <label class="consent-row" for="ndaCheckbox">
+          <input type="checkbox" id="ndaCheckbox" />
+          <span>1'den 9'a kadar tüm gizlilik maddelerini okudum ve kabul ediyorum.</span>
+        </label>
+
         <div class="actions">
-          <button type="button" class="primary-btn" id="acceptNdaBtn">9 Maddelik Protokolü Onayla</button>
-          <button type="button" class="ghost-btn" id="backToPickerBtn">Geri Dön</button>
+          <button type="button" class="primary-btn" id="acceptNdaBtn" disabled>9 Maddelik Protokolü Onayla</button>
+          <button type="button" class="ghost-btn" id="backToPickerBtn">Kadro Seçimine Dön</button>
         </div>
       </div>
     </div>
@@ -347,6 +513,13 @@
       const partnerGrid = document.getElementById('partnerGrid');
       const metaEl = document.getElementById('selectedPartnerMeta');
       const sessionText = document.getElementById('sessionText');
+      const statusBadge = document.getElementById('statusBadge');
+      const dossierCode = document.getElementById('dossierCode');
+      const metaSlot = document.getElementById('metaSlot');
+      const metaPartner = document.getElementById('metaPartner');
+      const metaRate = document.getElementById('metaRate');
+      const metaNda = document.getElementById('metaNda');
+      const ndaCheckbox = document.getElementById('ndaCheckbox');
       const acceptNdaBtn = document.getElementById('acceptNdaBtn');
       const backBtn = document.getElementById('backToPickerBtn');
       const reopenBtn = document.getElementById('reopenPickerBtn');
@@ -354,6 +527,7 @@
 
       let activeSelection = null;
       let particles = [];
+      let rings = [];
       let rafId = null;
 
       function resizeCanvas() {
@@ -363,19 +537,30 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
-      function burstAt(x, y) {
-        const palette = ['#d4af37', '#fff1b8', '#2ec4b6', '#ffffff'];
-        for (let i = 0; i < 56; i++) {
-          const angle = (Math.PI * 2 * i) / 56 + (Math.random() - 0.5) * 0.25;
-          const speed = 3.5 + Math.random() * 9.5;
+      function burstAt(x, y, power = 1) {
+        const palette = ['#d4af37', '#fff2bf', '#2ec4b6', '#ffffff'];
+        const count = Math.round(72 * power);
+
+        rings.push({
+          x,
+          y,
+          radius: 10,
+          maxRadius: 190 * power,
+          alpha: 0.9,
+          color: '#d4af37'
+        });
+
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+          const speed = (4 + Math.random() * 10.5) * power;
           particles.push({
             x,
             y,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
-            size: 2.5 + Math.random() * 4.5,
+            size: 2.5 + Math.random() * 4.8,
             alpha: 1,
-            decay: 0.02 + Math.random() * 0.022,
+            decay: 0.018 + Math.random() * 0.02,
             color: palette[i % palette.length]
           });
         }
@@ -384,13 +569,27 @@
 
       function animateBurst() {
         ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-        particles = particles.filter((p) => p.alpha > 0.02);
 
+        rings = rings.filter((r) => r.alpha > 0.02);
+        for (const r of rings) {
+          r.radius += (r.maxRadius - r.radius) * 0.16;
+          r.alpha *= 0.89;
+          ctx.save();
+          ctx.globalAlpha = r.alpha;
+          ctx.strokeStyle = r.color;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        particles = particles.filter((p) => p.alpha > 0.02);
         for (const p of particles) {
           p.x += p.vx;
           p.y += p.vy;
-          p.vx *= 0.96;
-          p.vy = p.vy * 0.96 + 0.16;
+          p.vx *= 0.955;
+          p.vy = p.vy * 0.955 + 0.18;
           p.alpha -= p.decay;
 
           ctx.globalAlpha = Math.max(0, p.alpha);
@@ -401,7 +600,7 @@
         }
 
         ctx.globalAlpha = 1;
-        if (particles.length > 0) {
+        if (particles.length > 0 || rings.length > 0) {
           rafId = requestAnimationFrame(animateBurst);
         } else {
           rafId = null;
@@ -411,6 +610,8 @@
       function openPicker() {
         ndaStep.hidden = true;
         pickerStep.hidden = false;
+        ndaCheckbox.checked = false;
+        acceptNdaBtn.disabled = true;
         backdrop.hidden = false;
       }
 
@@ -419,28 +620,42 @@
         if (!card) return;
 
         const rect = card.getBoundingClientRect();
-        burstAt(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        burstAt(rect.left + rect.width / 2, rect.top + rect.height / 2, 1.15);
 
         activeSelection = {
+          slot: card.dataset.slot,
           name: card.dataset.partner,
           tier: card.dataset.tier,
           rate: card.dataset.rate
         };
 
-        metaEl.textContent = `${activeSelection.name} · ${activeSelection.tier} (${activeSelection.rate})`;
+        metaEl.textContent = `Kadro ${activeSelection.slot} · ${activeSelection.name} · ${activeSelection.tier} (${activeSelection.rate})`;
+        ndaCheckbox.checked = false;
+        acceptNdaBtn.disabled = true;
         pickerStep.hidden = true;
         ndaStep.hidden = false;
+      });
+
+      ndaCheckbox.addEventListener('change', () => {
+        acceptNdaBtn.disabled = !ndaCheckbox.checked;
       });
 
       backBtn.addEventListener('click', openPicker);
 
       acceptNdaBtn.addEventListener('click', (event) => {
-        const rect = event.currentTarget.getBoundingClientRect();
-        burstAt(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        if (!ndaCheckbox.checked || !activeSelection) return;
 
-        if (activeSelection) {
-          sessionText.textContent = `Onaylandı: ${activeSelection.name} (${activeSelection.tier} — ${activeSelection.rate}). 9 maddelik NDA yürürlükte.`;
-        }
+        const rect = event.currentTarget.getBoundingClientRect();
+        burstAt(rect.left + rect.width / 2, rect.top + rect.height / 2, 1.35);
+
+        const code = `AP-2026-${activeSelection.slot.replace('#', '')}9`;
+        dossierCode.textContent = `Dosya No: ${code}`;
+        statusBadge.textContent = 'NDA Onaylandı · Aktif';
+        metaSlot.textContent = activeSelection.slot;
+        metaPartner.textContent = `${activeSelection.name} (${activeSelection.tier})`;
+        metaRate.textContent = activeSelection.rate;
+        metaNda.textContent = '9 / 9 Onaylandı';
+        sessionText.textContent = `Protokol ${code} kapsamında Kadro ${activeSelection.slot} (${activeSelection.name}) için 9 maddelik gizlilik sözleşmesi onaylandı.`;
         backdrop.hidden = true;
       });
 
