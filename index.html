@@ -1,740 +1,455 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Atelier Privé — Özel Partner Seçimi</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121620'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23d4af37'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #090a0d;
-      --surface: #12141a;
-      --surface-2: #191d25;
-      --border: #2a2f3b;
-      --text: #f5f5f7;
-      --muted: #9ca3af;
-      --accent: #d4af6a;
-      --danger: #dc2626;
-      --ok: #16a34a;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.58;
-      overflow-x: hidden;
-    }
-    @keyframes shake {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      12% { transform: translate(-14px, -9px) rotate(-1.2deg); }
-      24% { transform: translate(14px, 7px) rotate(1.2deg); }
-      36% { transform: translate(-12px, 9px) rotate(-0.6deg); }
-      48% { transform: translate(12px, -8px) rotate(0.9deg); }
-      60% { transform: translate(-9px, -6px) rotate(-0.7deg); }
-      72% { transform: translate(9px, 5px) rotate(0.5deg); }
-      84% { transform: translate(-5px, 3px) rotate(-0.3deg); }
-    }
-    .shaking {
-      animation: shake 0.44s cubic-bezier(.36,.07,.19,.97) both;
-    }
-    #flashOverlay {
-      position: fixed;
-      inset: 0;
-      background: #ffffff;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 9998;
-      transition: opacity 0.09s ease-out;
-    }
-    #fxCanvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 9999;
+      --bg: #090b10;
+      --surface: #121722;
+      --surface-2: #182030;
+      --line: #2b354b;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --text: #f3f6fb;
+      --muted: #9aa6bc;
+      --ok: #2ec4b6;
     }
 
-    /* İlk Giriş: Partner Seç Menüsü */
-    .entry-gate {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: radial-gradient(circle at 50% 18%, rgba(212, 175, 106, 0.14), rgba(9, 10, 13, 0.98) 65%);
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(212, 175, 55, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(65, 105, 225, 0.14), transparent 45%),
+        var(--bg);
+      color: var(--text);
     }
-    .entry-gate.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
-    .gate-card {
-      width: 100%;
-      max-width: 680px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(9, 11, 16, 0.78);
+      backdrop-filter: blur(10px);
     }
-    .gate-eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-    .gate-card h1 {
-      margin: 0 0 8px;
-      font-size: clamp(24px, 3.8vw, 34px);
-      font-weight: 650;
-    }
-    .gate-sub {
-      margin: 0 0 22px;
-      color: var(--muted);
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       font-size: 14px;
     }
-    .partner-choices {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 14px var(--gold);
     }
-    .choice-btn {
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ghost-btn {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .ghost-btn:hover { border-color: var(--gold); }
+
+    main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+    }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(4, 6, 10, 0.78);
+      backdrop-filter: blur(6px);
+    }
+
+    .backdrop[hidden] { display: none; }
+
+    .modal {
+      width: min(820px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.65);
+    }
+
+    .kicker {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1 { margin: 8px 0 6px; font-size: clamp(24px, 3.2vw, 32px); }
+    h2 { margin: 8px 0 10px; font-size: 22px; }
+    .lead { margin: 0; color: var(--muted); line-height: 1.5; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .partner-card {
+      width: 100%;
       text-align: left;
       background: var(--surface-2);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: 14px;
       padding: 18px;
       color: var(--text);
       cursor: pointer;
-      display: grid;
-      gap: 6px;
-      transition: border-color 0.2s, transform 0.2s;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .choice-btn.vip-choice {
-      border-color: rgba(212, 175, 106, 0.65);
-      background: linear-gradient(160deg, rgba(212, 175, 106, 0.12), var(--surface-2) 55%);
-    }
-    .choice-btn:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-    .choice-role {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--accent);
-    }
-    .choice-name { font-size: 19px; font-weight: 700; }
-    .choice-meta { font-size: 13px; color: var(--muted); }
-    .gate-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
-    }
-    .link-btn {
-      background: transparent;
-      border: 0;
-      color: var(--muted);
-      font-size: 13px;
-      cursor: pointer;
-      text-decoration: underline;
-    }
-    .link-btn:hover { color: var(--text); }
 
-    .topbar {
-      border-bottom: 1px solid var(--border);
-      background: rgba(18, 20, 26, 0.92);
-      backdrop-filter: blur(10px);
-      position: sticky;
-      top: 0;
-      z-index: 20;
+    .partner-card:hover,
+    .partner-card:focus-visible {
+      outline: none;
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 32px rgba(212, 175, 55, 0.14);
     }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 66px;
-      font-size: 13px;
-      letter-spacing: 0.06em;
-    }
-    .brand {
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--accent);
+
+    .card-top {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 14px;
     }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 10px rgba(34, 197, 94, 0.7);
-    }
-    .pill-btn {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .pill-btn:hover { border-color: var(--accent); }
-    .hero {
-      padding: 50px 0 30px;
-      border-bottom: 1px solid var(--border);
-    }
-    .eyebrow {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-    .hero h1 {
-      margin: 0 0 12px;
-      font-size: clamp(28px, 4.2vw, 44px);
-      font-weight: 650;
-      letter-spacing: -0.02em;
-    }
-    .hero p {
-      margin: 0;
-      color: var(--muted);
-      max-width: 680px;
-      font-size: 15px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 24px;
-      padding: 32px 0 64px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+
+    .avatar {
+      width: 54px;
+      height: 54px;
       border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-    }
-    .card.vip-card {
-      border-color: rgba(212, 175, 106, 0.7);
-      box-shadow: 0 20px 48px rgba(212, 175, 106, 0.14);
-    }
-    .media-trigger {
-      position: relative;
-      height: 245px;
-      background: radial-gradient(circle at 50% 25%, #27221d 0%, #0d0f14 78%);
-      border-bottom: 1px solid var(--border);
       display: grid;
       place-items: center;
-      cursor: pointer;
-      overflow: hidden;
-    }
-    .media-trigger img.photo {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-    }
-    .status-pill {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      z-index: 2;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 5px 9px;
-      border-radius: 6px;
-      background: rgba(9, 10, 13, 0.84);
-      border: 1px solid rgba(212, 175, 106, 0.45);
-      color: var(--accent);
-    }
-    .vip-badge {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      z-index: 2;
-      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 5px 10px;
-      border-radius: 6px;
-      background: var(--accent);
-      color: #090a0d;
+      font-size: 18px;
+      color: #111;
+      background: linear-gradient(135deg, var(--gold), #f5df8a);
+      flex: none;
     }
-    .card-body {
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      flex: 1;
-    }
-    .role {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-    }
-    .card h2 { margin: 0; font-size: 22px; font-weight: 650; }
-    .desc { margin: 0; color: #d1d5db; font-size: 14px; }
-    .specs {
-      list-style: none;
-      margin: 0;
-      padding: 12px 0 0;
-      border-top: 1px solid var(--border);
-      display: grid;
-      gap: 6px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .specs li { display: flex; justify-content: space-between; gap: 12px; }
-    .specs strong { color: var(--text); font-weight: 600; }
-    .tariff {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-    .tariff .amount { font-size: 21px; font-weight: 800; color: var(--accent); }
-    .tariff .sub { font-size: 12px; color: var(--muted); }
-    button.cta {
-      margin-top: auto;
-      background: var(--accent);
-      color: #090a0d;
-      border: 0;
-      border-radius: 9px;
-      padding: 12px 16px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    button.cta:hover { filter: brightness(1.07); }
 
-    dialog.nda-dialog {
-      border: 1px solid rgba(212, 175, 106, 0.55);
-      border-radius: 14px;
-      background: var(--surface);
-      color: var(--text);
-      max-width: 620px;
-      width: calc(100% - 28px);
-      max-height: 88vh;
-      padding: 0;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
-      overflow: hidden;
+    .avatar.vip {
+      background: linear-gradient(135deg, #fff0b3, var(--gold), #9c7412);
     }
-    dialog.nda-dialog::backdrop { background: rgba(0, 0, 0, 0.86); }
-    .nda-head {
-      padding: 18px 22px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface-2);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .nda-code {
+
+    .partner-name { font-size: 19px; font-weight: 700; }
+    .partner-rate { margin-top: 4px; color: var(--muted); font-size: 13px; }
+
+    .pill {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
       font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #f87171;
-      margin-bottom: 4px;
+      font-weight: 700;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.35);
     }
-    .nda-head h2 { margin: 0; font-size: 18px; }
-    .nda-body {
-      padding: 18px 22px;
-      overflow-y: auto;
-      max-height: 60vh;
-      display: grid;
-      gap: 10px;
-    }
-    .nda-q {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 13px;
+
+    .nda-panel[hidden] { display: none; }
+
+    .nda-list {
+      margin: 14px 0 20px;
+      padding-left: 22px;
       display: grid;
       gap: 8px;
-      font-size: 13px;
+      color: #dce3f0;
+      line-height: 1.5;
     }
-    .nda-q-label { color: #e5e7eb; font-weight: 500; }
-    .nda-opts {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      color: var(--muted);
-      font-size: 12.5px;
-    }
-    .nda-opts label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
-    .nda-foot {
-      padding: 14px 22px;
-      border-top: 1px solid var(--border);
-      background: var(--surface-2);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .nda-status { font-size: 12.5px; color: var(--muted); min-height: 18px; }
-    .nda-actions { display: flex; gap: 10px; justify-content: flex-end; }
-    .btn-ghost {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 10px 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-submit {
-      background: var(--danger);
-      color: #ffffff;
-      border: 0;
-      border-radius: 9px;
-      padding: 10px 18px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-submit.signed { background: var(--ok); }
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 26px 0 42px;
-      color: var(--muted);
-      font-size: 12px;
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
     }
-    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    .primary-btn {
+      background: var(--gold);
+      color: #10131a;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .primary-btn:hover { filter: brightness(1.06); }
+
+    .summary-card {
+      width: min(760px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ok);
+      background: rgba(46, 196, 182, 0.12);
+      border: 1px solid rgba(46, 196, 182, 0.35);
+    }
+
+    #burstCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 999;
+    }
   </style>
 </head>
 <body>
-  <div id="flashOverlay"></div>
-  <canvas id="fxCanvas"></canvas>
+  <canvas id="burstCanvas" aria-hidden="true"></canvas>
 
-  <!-- İLK GİRİŞ: PARTNER SEÇ MENÜSÜ -->
-  <section id="entryGate" class="entry-gate" aria-label="Partner Seç Menüsü">
-    <div class="gate-card">
-      <div class="gate-eyebrow">Atelier Privé • Gizli Erişim</div>
-      <h1>Partner Seç</h1>
-      <p class="gate-sub">
-        Özel davet ve akşam refakati için uygun kadro profilini seçin. Seçim sonrası gizlilik protokolü açılır.
-      </p>
-
-      <div class="partner-choices">
-        <button
-          type="button"
-          class="choice-btn gate-select"
-          data-code="DOSYA #AY-014 • GİZLİLİK ONAYI GEREKLİ"
-          data-expert="Arda Yılmaz"
-          data-tariff="18.500 ₺"
-        >
-          <span class="choice-role">Akşam &amp; Gala Partneri</span>
-          <span class="choice-name">Arda Yılmaz</span>
-          <span class="choice-meta">18.500 ₺ / saat • Özel Davet</span>
-        </button>
-
-        <button
-          type="button"
-          class="choice-btn vip-choice gate-select"
-          data-code="DOSYA #OA-049 • VIP GİZLİLİK ONAYI GEREKLİ"
-          data-expert="Obrobsu Alperen (VIP)"
-          data-tariff="32.000 ₺"
-        >
-          <span class="choice-role">VIP Refakat &amp; Protokol</span>
-          <span class="choice-name">Obrobsu Alperen</span>
-          <span class="choice-meta">32.000 ₺ / gece • VIP Kontenjan</span>
-        </button>
-      </div>
-
-      <div class="gate-footer">
-        <span style="font-size:12px;color:var(--muted);">Tüm görüşmeler 9 maddelik NDA kapsamındadır.</span>
-        <button type="button" id="enterGalleryBtn" class="link-btn">Kadro listesini incele →</button>
-      </div>
-    </div>
-  </section>
-
-  <header class="topbar">
-    <div class="wrap nav">
+  <div class="page">
+    <header>
       <div class="brand">
-        <span class="dot"></span>
-        <span>Atelier Privé</span>
+        <span class="brand-dot"></span>
+        <span>ATELIER PRIVÉ</span>
       </div>
-      <div style="display:flex;align-items:center;gap:12px;">
-        <span style="color: var(--muted);">Özel Partner Kadrosu</span>
-        <button type="button" id="reopenGateBtn" class="pill-btn">Partner Seç</button>
+      <div class="header-actions">
+        <button type="button" class="ghost-btn" id="reopenPickerBtn">Partner Seç</button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main class="wrap">
-    <section class="hero">
-      <div class="eyebrow">Özel Davet &amp; Refakat Bürosu</div>
-      <h1>Seçkin Akşamlar İçin Özel Partner Kadrosu</h1>
-      <p>
-        Gala, davet ve özel organizasyonlarda eşlik eden kayıtlı partnerler. Dosya açıldığında
-        güvenlik doğrulaması ve gizlilik sözleşmesi devreye girer.
-      </p>
-    </section>
-
-    <section class="grid">
-      <article class="card">
-        <div
-          class="media-trigger trigger-boom"
-          data-code="DOSYA #AY-014 • GİZLİLİK ONAYI GEREKLİ"
-          data-expert="Arda Yılmaz"
-          data-tariff="18.500 ₺"
-        >
-          <span class="status-pill">Müsait</span>
-          <img class="photo" src="./arda-yilmaz.jpg" alt="Arda Yılmaz" onload="this.style.display='block'" onerror="this.remove()" />
-          <svg viewBox="0 0 360 245" width="360" height="245" role="img" aria-label="Arda Yılmaz">
-            <defs>
-              <linearGradient id="aySuit" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#1e293b" />
-                <stop offset="100%" stop-color="#0b1017" />
-              </linearGradient>
-              <linearGradient id="ayGold" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#f3d59b" />
-                <stop offset="100%" stop-color="#9e7938" />
-              </linearGradient>
-            </defs>
-            <circle cx="180" cy="112" r="82" fill="rgba(212,175,106,0.09)" />
-            <path d="M68 245 C80 176 125 152 180 152 C235 152 280 176 292 245 Z" fill="url(#aySuit)" stroke="#334155" stroke-width="1.5" />
-            <polygon points="164,153 180,226 196,153" fill="#b91c1c" />
-            <path d="M150,152 L180,178 L210,152 L197,142 L163,142 Z" fill="#f8fafc" />
-            <ellipse cx="180" cy="100" rx="43" ry="53" fill="#cfa27a" />
-            <path d="M136,93 C136,38 224,38 224,93 C210,66 150,66 136,93 Z" fill="#111317" />
-            <path d="M144,86 L176,88 L173,106 L147,104 Z" fill="#090d14" stroke="url(#ayGold)" stroke-width="2.4" />
-            <path d="M184,88 L216,86 L213,104 L187,106 Z" fill="#090d14" stroke="url(#ayGold)" stroke-width="2.4" />
-            <line x1="176" y1="95" x2="184" y2="95" stroke="url(#ayGold)" stroke-width="2.4" />
-            <path d="M160,124 Q180,117 200,124" stroke="#111317" stroke-width="4" fill="none" stroke-linecap="round" />
-            <path d="M167,134 Q180,139 193,134" stroke="#7c4d3a" stroke-width="2.2" fill="none" stroke-linecap="round" />
-          </svg>
+    <main>
+      <section class="summary-card" id="sessionView">
+        <div class="status-badge">Gizli Erişim Aktif</div>
+        <h1>Seçkin Davet &amp; Protokol Masası</h1>
+        <p class="lead" id="sessionText">
+          Henüz bir partner seçilmedi. Devam etmek için seçim penceresinden profil belirleyin.
+        </p>
+        <div class="actions" style="margin-top: 20px;">
+          <button type="button" class="primary-btn" id="openPickerBtn">Partner Kadrosunu Aç</button>
         </div>
+      </section>
+    </main>
+  </div>
 
-        <div class="card-body">
-          <div class="role">Akşam &amp; Gala Partneri</div>
-          <h2>Arda Yılmaz</h2>
-          <p class="desc">
-            Özel davetler, kırmızı halı geçişleri ve akşam buluşmalarında zarif eşlik ve
-            protokol yönetimi.
-          </p>
+  <div class="backdrop" id="pickerBackdrop" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+    <div class="modal">
+      <div id="pickerStep">
+        <div class="kicker">Atelier Privé · Gizli Erişim</div>
+        <h1 id="pickerTitle">Partner Seç</h1>
+        <p class="lead">
+          Özel davet ve akşam refakati için uygun kadro profilini seçin. Seçim anında protokol tepkisi tetiklenir ve 9 maddelik gizlilik sözleşmesi açılır.
+        </p>
 
-          <ul class="specs">
-            <li><span>Referans</span><strong>#AY-014</strong></li>
-            <li><span>Saat Dilimi</span><strong>20:00 – 01:00</strong></li>
-            <li><span>Lokasyon</span><strong>Özel Randevu</strong></li>
-          </ul>
+        <div class="grid" id="partnerGrid">
+          <button type="button" class="partner-card" data-partner="Arda Yılmaz" data-tier="Akşam & Gala Partneri" data-rate="18.500 $ / saat · Özel Davet">
+            <div class="card-top">
+              <div class="avatar">AY</div>
+              <div>
+                <div class="partner-name">Arda Yılmaz</div>
+                <div class="partner-rate">18.500 $ / saat · Özel Davet</div>
+              </div>
+            </div>
+            <span class="pill">Akşam &amp; Gala Partneri</span>
+          </button>
 
-          <div class="tariff">
-            <span class="amount">18.500 ₺</span>
-            <span class="sub">Saatlik tarife</span>
-          </div>
-
-          <button
-            type="button"
-            class="cta trigger-boom"
-            data-code="DOSYA #AY-014 • GİZLİLİK ONAYI GEREKLİ"
-            data-expert="Arda Yılmaz"
-            data-tariff="18.500 ₺"
-          >
-            Partneri Seç
+          <button type="button" class="partner-card" data-partner="Obrobsu Alperen" data-tier="VIP Refakat & Protokol" data-rate="32.000 $ / gece · VIP Kontenjan">
+            <div class="card-top">
+              <div class="avatar vip">OA</div>
+              <div>
+                <div class="partner-name">Obrobsu Alperen</div>
+                <div class="partner-rate">32.000 $ / gece · VIP Kontenjan</div>
+              </div>
+            </div>
+            <span class="pill">VIP Kontenjan</span>
           </button>
         </div>
-      </article>
-
-      <article class="card vip-card">
-        <div
-          class="media-trigger trigger-boom"
-          data-code="DOSYA #OA-049 • VIP GİZLİLİK ONAYI GEREKLİ"
-          data-expert="Obrobsu Alperen (VIP)"
-          data-tariff="32.000 ₺"
-        >
-          <span class="status-pill">VIP Kontenjan</span>
-          <span class="vip-badge">VIP</span>
-          <img class="photo" src="./obrobsu-alperen.jpg" alt="Obrobsu Alperen" onload="this.style.display='block'" onerror="this.remove()" />
-          <svg viewBox="0 0 360 245" width="360" height="245" role="img" aria-label="Obrobsu Alperen">
-            <circle cx="180" cy="116" r="84" fill="rgba(212,175,106,0.14)" />
-            <path d="M58 245 C70 166 116 144 180 144 C244 144 290 166 302 245 Z" fill="#1b1f27" stroke="#d4af6a" stroke-width="1.6" />
-            <path d="M154,145 L180,188 L206,145 Z" fill="#d4af6a" />
-            <ellipse cx="180" cy="96" rx="46" ry="54" fill="#d9b69a" />
-            <path d="M134,82 C138,38 222,38 226,82 C208,62 152,62 134,82 Z" fill="#4a392b" />
-            <path d="M148,80 L171,84 M212,80 L189,84" stroke="#2f2319" stroke-width="4.5" stroke-linecap="round" />
-            <circle cx="160" cy="94" r="4.5" fill="#0f172a" />
-            <circle cx="200" cy="94" r="4.5" fill="#0f172a" />
-            <path d="M146,112 C146,144 214,144 214,112 C202,133 158,133 146,112 Z" fill="#4a392b" />
-            <rect x="144" y="182" width="72" height="24" rx="5" fill="#d4af6a" />
-            <text x="180" y="199" text-anchor="middle" font-size="11.5" font-weight="800" fill="#090a0d">VIP-049</text>
-          </svg>
-        </div>
-
-        <div class="card-body">
-          <div class="role">VIP Refakat &amp; Protokol</div>
-          <h2>Obrobsu Alperen</h2>
-          <p class="desc">
-            Kapalı devre VIP akşam organizasyonları, seyahat eşliği ve yüksek gizlilikli
-            görüşme yönetimi.
-          </p>
-
-          <ul class="specs">
-            <li><span>Referans</span><strong>#OA-049</strong></li>
-            <li><span>Statü</span><strong>VIP Kadro</strong></li>
-            <li><span>Lokasyon</span><strong>Özel Paket</strong></li>
-          </ul>
-
-          <div class="tariff">
-            <span class="amount">32.000 ₺</span>
-            <span class="sub">VIP gece paketi</span>
-          </div>
-
-          <button
-            type="button"
-            class="cta trigger-boom"
-            data-code="DOSYA #OA-049 • VIP GİZLİLİK ONAYI GEREKLİ"
-            data-expert="Obrobsu Alperen (VIP)"
-            data-tariff="32.000 ₺"
-          >
-            VIP Partneri Seç
-          </button>
-        </div>
-      </article>
-    </section>
-  </main>
-
-  <!-- 9 SORULUK GİZLİLİK SÖZLEŞMESİ -->
-  <dialog id="ndaDialog" class="nda-dialog">
-    <div class="nda-head">
-      <div>
-        <div id="ndaCode" class="nda-code"></div>
-        <h2 id="ndaTitle">Gizlilik ve Protokol Sözleşmesi (9 Madde)</h2>
       </div>
-      <span id="ndaTariff" style="color:var(--accent);font-weight:700;font-size:15px;"></span>
-    </div>
 
-    <form id="ndaForm" method="dialog">
-      <div id="ndaQuestions" class="nda-body"></div>
-      <div class="nda-foot">
-        <div id="ndaStatus" class="nda-status">Devam etmek için 9 sorunun tamamını yanıtlayın.</div>
-        <div class="nda-actions">
-          <button type="button" id="ndaCancel" class="btn-ghost">İptal</button>
-          <button type="submit" id="ndaSubmit" class="btn-submit">Sözleşmeyi İmzala</button>
+      <div class="nda-panel" id="ndaStep" hidden>
+        <div class="kicker" id="selectedPartnerMeta"></div>
+        <h2>9 Maddelik Gizlilik Sözleşmesi (NDA)</h2>
+        <ol class="nda-list">
+          <li>Görüşme ve davet detayları üçüncü taraflarla paylaşılmaz.</li>
+          <li>Konum, saat ve refakat bilgileri kayıt altına alınmaz.</li>
+          <li>Profil kimlikleri ve takma adlar dış platformlara aktarılmaz.</li>
+          <li>Ücretlendirme ve kontenjan şartları taraflar arasında gizlidir.</li>
+          <li>Davet süresince sesli veya görüntülü kayıt alınmaz.</li>
+          <li>Sosyal medya paylaşımlarında ima, etiket veya konum verilmez.</li>
+          <li>İptal ve erteleme talepleri şifreli kanal üzerinden iletilir.</li>
+          <li>Sözleşme ihlalinde erişim yetkisi derhal sonlandırılır.</li>
+          <li>Onay butonuna basılması tüm maddelerin kabulü sayılır.</li>
+        </ol>
+        <div class="actions">
+          <button type="button" class="primary-btn" id="acceptNdaBtn">9 Maddelik Protokolü Onayla</button>
+          <button type="button" class="ghost-btn" id="backToPickerBtn">Geri Dön</button>
         </div>
       </div>
-    </form>
-  </dialog>
-
-  <footer>
-    <div class="wrap footer-row">
-      <span>Atelier Privé • Gizli Partner Bürosu</span>
-      <span>Ref: AP-2026-TR</span>
     </div>
-  </footer>
+  </div>
 
   <script>
-    const NDA_QUESTIONS = [
-      "1. Partner kimliği, dosya kodu ve buluşma detayları üçüncü kişilerle paylaşılmayacak mı?",
-      "2. Davet öncesi veya sırasında ses/görüntü kaydı alınmayacağını kabul ediyor musunuz?",
-      "3. Talep edilen tarife ve provizyon tutarının tek taraflı iptal edilmeyeceğini onaylıyor musunuz?",
-      "4. Randevu saatinden en az 15 dakika önce teyit verecek misiniz?",
-      "5. Mekân ve konuk iletişiminde büro gizlilik kuralları dışına çıkılmayacak mı?",
-      "6. Program değişikliğinde son koordinasyon yetkisinin ajansa ait olduğunu kabul ediyor musunuz?",
-      "7. Giriş kartı ve davet listesi sorumluluğunun talep sahibinde olduğunu onaylıyor musunuz?",
-      "8. Gizlilik ihlali durumunda dosya kaydının derhal askıya alınmasını kabul ediyor musunuz?",
-      "9. İşbu 9 maddelik gizlilik taahhüdünün elektronik onay ile yürürlüğe girdiğini onaylıyor musunuz?"
-    ];
+    (() => {
+      const canvas = document.getElementById('burstCanvas');
+      const ctx = canvas.getContext('2d');
+      const backdrop = document.getElementById('pickerBackdrop');
+      const pickerStep = document.getElementById('pickerStep');
+      const ndaStep = document.getElementById('ndaStep');
+      const partnerGrid = document.getElementById('partnerGrid');
+      const metaEl = document.getElementById('selectedPartnerMeta');
+      const sessionText = document.getElementById('sessionText');
+      const acceptNdaBtn = document.getElementById('acceptNdaBtn');
+      const backBtn = document.getElementById('backToPickerBtn');
+      const reopenBtn = document.getElementById('reopenPickerBtn');
+      const openBtn = document.getElementById('openPickerBtn');
 
-    const entryGate = document.getElementById("entryGate");
-    const enterGalleryBtn = document.getElementById("enterGalleryBtn");
-    const reopenGateBtn = document.getElementById("reopenGateBtn");
+      let activeSelection = null;
+      let particles = [];
+      let rafId = null;
 
-    const ndaDialog = document.getElementById("ndaDialog");
-    const ndaQuestionsEl = document.getElementById("ndaQuestions");
-    const ndaCodeEl = document.getElementById("ndaCode");
-    const ndaTitleEl = document.getElementById("ndaTitle");
-    const ndaTariffEl = document.getElementById("ndaTariff");
-    const ndaStatusEl = document.getElementById("ndaStatus");
-    const ndaForm = document.getElementById("ndaForm");
-    const ndaCancel = document.getElementById("ndaCancel");
-    const ndaSubmit = document.getElementById("ndaSubmit");
-
-    const flash = document.getElementById("flashOverlay");
-    const canvas = document.getElementById("fxCanvas");
-    const ctx = canvas.getContext("2d");
-
-    let activeExpert = "";
-    let activeTariff = "";
-
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener("resize", resize);
-    resize();
-
-    function playBoom() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ac = new AudioCtx();
-        const osc = ac.createOscillator();
-        const gain = ac.createGain();
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(185, ac.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(26, ac.currentTime + 0.36);
-        gain.gain.setValueAtTime(0.45, ac.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.4);
-        osc.connect(gain);
-        gain.connect(ac.destination);
-        osc.start();
-        osc.stop(ac.currentTime + 0.42);
-      } catch (_) {}
-    }
-
-    let particles = [];
-    let rafId = null;
-
-    function burst(x, y) {
-      const palette = ["#dc2626", "#f59e0b", "#d4af6a", "#ffffff", "#fb7185"];
-      for (let i = 0; i < 85; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = 4 + Math.random() * 16;
-        particles.push({
-          x, y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          r: 3 + Math.random() * 8,
-          color: palette[Math.floor(Math.random() * palette.length)],
-          life: 1
-        });
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-      if (!rafId) tick();
-    }
 
-    function tick() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles = particles.filter((p) => p.life > 0.02);
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.28;
-        p.life *= 0.93;
-        ctx.globalAlpha = p.life;
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0
+      function burstAt(x, y) {
+        const palette = ['#d4af37', '#fff1b8', '#2ec4b6', '#ffffff'];
+        for (let i = 0; i < 56; i++) {
+          const angle = (Math.PI * 2 * i) / 56 + (Math.random() - 0.5) * 0.25;
+          const speed = 3.5 + Math.random() * 9.5;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 2.5 + Math.random() * 4.5,
+            alpha: 1,
+            decay: 0.02 + Math.random() * 0.022,
+            color: palette[i % palette.length]
+          });
+        }
+        if (!rafId) animateBurst();
+      }
+
+      function animateBurst() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        particles = particles.filter((p) => p.alpha > 0.02);
+
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.96;
+          p.vy = p.vy * 0.96 + 0.16;
+          p.alpha -= p.decay;
+
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.globalAlpha = 1;
+        if (particles.length > 0) {
+          rafId = requestAnimationFrame(animateBurst);
+        } else {
+          rafId = null;
+        }
+      }
+
+      function openPicker() {
+        ndaStep.hidden = true;
+        pickerStep.hidden = false;
+        backdrop.hidden = false;
+      }
+
+      partnerGrid.addEventListener('click', (event) => {
+        const card = event.target.closest('.partner-card');
+        if (!card) return;
+
+        const rect = card.getBoundingClientRect();
+        burstAt(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+        activeSelection = {
+          name: card.dataset.partner,
+          tier: card.dataset.tier,
+          rate: card.dataset.rate
+        };
+
+        metaEl.textContent = `${activeSelection.name} · ${activeSelection.tier} (${activeSelection.rate})`;
+        pickerStep.hidden = true;
+        ndaStep.hidden = false;
+      });
+
+      backBtn.addEventListener('click', openPicker);
+
+      acceptNdaBtn.addEventListener('click', (event) => {
+        const rect = event.currentTarget.getBoundingClientRect();
+        burstAt(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+        if (activeSelection) {
+          sessionText.textContent = `Onaylandı: ${activeSelection.name} (${activeSelection.tier} — ${activeSelection.rate}). 9 maddelik NDA yürürlükte.`;
+        }
+        backdrop.hidden = true;
+      });
+
+      reopenBtn.addEventListener('click', openPicker);
+      openBtn.addEventListener('click', openPicker);
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+    })();
+  </script>
+</body>
+</html>
