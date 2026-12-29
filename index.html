@@ -114,6 +114,10 @@
       gap: 6px;
       transition: border-color 0.2s, transform 0.2s;
     }
+    .choice-btn.vip-choice {
+      border-color: rgba(212, 175, 106, 0.65);
+      background: linear-gradient(160deg, rgba(212, 175, 106, 0.12), var(--surface-2) 55%);
+    }
     .choice-btn:hover {
       border-color: var(--accent);
       transform: translateY(-2px);
@@ -225,6 +229,10 @@
       flex-direction: column;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
     }
+    .card.vip-card {
+      border-color: rgba(212, 175, 106, 0.7);
+      box-shadow: 0 20px 48px rgba(212, 175, 106, 0.14);
+    }
     .media-trigger {
       position: relative;
       height: 245px;
@@ -257,6 +265,20 @@
       background: rgba(9, 10, 13, 0.84);
       border: 1px solid rgba(212, 175, 106, 0.45);
       color: var(--accent);
+    }
+    .vip-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #090a0d;
     }
     .card-body {
       padding: 22px;
@@ -420,25 +442,25 @@
         <button
           type="button"
           class="choice-btn gate-select"
-          data-code="DOSYA #MV-014 • GİZLİLİK ONAYI GEREKLİ"
-          data-expert="Marcos Valdes"
+          data-code="DOSYA #AY-014 • GİZLİLİK ONAYI GEREKLİ"
+          data-expert="Arda Yılmaz"
           data-tariff="18.500 ₺"
         >
           <span class="choice-role">Akşam &amp; Gala Partneri</span>
-          <span class="choice-name">Marcos Valdes</span>
-          <span class="choice-meta">18.500 ₺ / saat • İstanbul / Özel Davet</span>
+          <span class="choice-name">Arda Yılmaz</span>
+          <span class="choice-meta">18.500 ₺ / saat • Özel Davet</span>
         </button>
 
         <button
           type="button"
-          class="choice-btn gate-select"
-          data-code="DOSYA #BV-049 • GİZLİLİK ONAYI GEREKLİ"
-          data-expert="Bram Vossen"
-          data-tariff="26.000 ₺"
+          class="choice-btn vip-choice gate-select"
+          data-code="DOSYA #OA-049 • VIP GİZLİLİK ONAYI GEREKLİ"
+          data-expert="Obrobsu Alperen (VIP)"
+          data-tariff="32.000 ₺"
         >
           <span class="choice-role">VIP Refakat &amp; Protokol</span>
-          <span class="choice-name">Bram Vossen</span>
-          <span class="choice-meta">26.000 ₺ / gece • Son 1 Kontenjan</span>
+          <span class="choice-name">Obrobsu Alperen</span>
+          <span class="choice-meta">32.000 ₺ / gece • VIP Kontenjan</span>
         </button>
       </div>
 
@@ -457,4 +479,262 @@
       </div>
       <div style="display:flex;align-items:center;gap:12px;">
         <span style="color: var(--muted);">Özel Partner Kadrosu</span>
-        <button type="button" id="reopenGateBtn
+        <button type="button" id="reopenGateBtn" class="pill-btn">Partner Seç</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Özel Davet &amp; Refakat Bürosu</div>
+      <h1>Seçkin Akşamlar İçin Özel Partner Kadrosu</h1>
+      <p>
+        Gala, davet ve özel organizasyonlarda eşlik eden kayıtlı partnerler. Dosya açıldığında
+        güvenlik doğrulaması ve gizlilik sözleşmesi devreye girer.
+      </p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div
+          class="media-trigger trigger-boom"
+          data-code="DOSYA #AY-014 • GİZLİLİK ONAYI GEREKLİ"
+          data-expert="Arda Yılmaz"
+          data-tariff="18.500 ₺"
+        >
+          <span class="status-pill">Müsait</span>
+          <img class="photo" src="./arda-yilmaz.jpg" alt="Arda Yılmaz" onload="this.style.display='block'" onerror="this.remove()" />
+          <svg viewBox="0 0 360 245" width="360" height="245" role="img" aria-label="Arda Yılmaz">
+            <defs>
+              <linearGradient id="aySuit" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1e293b" />
+                <stop offset="100%" stop-color="#0b1017" />
+              </linearGradient>
+              <linearGradient id="ayGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f3d59b" />
+                <stop offset="100%" stop-color="#9e7938" />
+              </linearGradient>
+            </defs>
+            <circle cx="180" cy="112" r="82" fill="rgba(212,175,106,0.09)" />
+            <path d="M68 245 C80 176 125 152 180 152 C235 152 280 176 292 245 Z" fill="url(#aySuit)" stroke="#334155" stroke-width="1.5" />
+            <polygon points="164,153 180,226 196,153" fill="#b91c1c" />
+            <path d="M150,152 L180,178 L210,152 L197,142 L163,142 Z" fill="#f8fafc" />
+            <ellipse cx="180" cy="100" rx="43" ry="53" fill="#cfa27a" />
+            <path d="M136,93 C136,38 224,38 224,93 C210,66 150,66 136,93 Z" fill="#111317" />
+            <path d="M144,86 L176,88 L173,106 L147,104 Z" fill="#090d14" stroke="url(#ayGold)" stroke-width="2.4" />
+            <path d="M184,88 L216,86 L213,104 L187,106 Z" fill="#090d14" stroke="url(#ayGold)" stroke-width="2.4" />
+            <line x1="176" y1="95" x2="184" y2="95" stroke="url(#ayGold)" stroke-width="2.4" />
+            <path d="M160,124 Q180,117 200,124" stroke="#111317" stroke-width="4" fill="none" stroke-linecap="round" />
+            <path d="M167,134 Q180,139 193,134" stroke="#7c4d3a" stroke-width="2.2" fill="none" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div class="card-body">
+          <div class="role">Akşam &amp; Gala Partneri</div>
+          <h2>Arda Yılmaz</h2>
+          <p class="desc">
+            Özel davetler, kırmızı halı geçişleri ve akşam buluşmalarında zarif eşlik ve
+            protokol yönetimi.
+          </p>
+
+          <ul class="specs">
+            <li><span>Referans</span><strong>#AY-014</strong></li>
+            <li><span>Saat Dilimi</span><strong>20:00 – 01:00</strong></li>
+            <li><span>Lokasyon</span><strong>Özel Randevu</strong></li>
+          </ul>
+
+          <div class="tariff">
+            <span class="amount">18.500 ₺</span>
+            <span class="sub">Saatlik tarife</span>
+          </div>
+
+          <button
+            type="button"
+            class="cta trigger-boom"
+            data-code="DOSYA #AY-014 • GİZLİLİK ONAYI GEREKLİ"
+            data-expert="Arda Yılmaz"
+            data-tariff="18.500 ₺"
+          >
+            Partneri Seç
+          </button>
+        </div>
+      </article>
+
+      <article class="card vip-card">
+        <div
+          class="media-trigger trigger-boom"
+          data-code="DOSYA #OA-049 • VIP GİZLİLİK ONAYI GEREKLİ"
+          data-expert="Obrobsu Alperen (VIP)"
+          data-tariff="32.000 ₺"
+        >
+          <span class="status-pill">VIP Kontenjan</span>
+          <span class="vip-badge">VIP</span>
+          <img class="photo" src="./obrobsu-alperen.jpg" alt="Obrobsu Alperen" onload="this.style.display='block'" onerror="this.remove()" />
+          <svg viewBox="0 0 360 245" width="360" height="245" role="img" aria-label="Obrobsu Alperen">
+            <circle cx="180" cy="116" r="84" fill="rgba(212,175,106,0.14)" />
+            <path d="M58 245 C70 166 116 144 180 144 C244 144 290 166 302 245 Z" fill="#1b1f27" stroke="#d4af6a" stroke-width="1.6" />
+            <path d="M154,145 L180,188 L206,145 Z" fill="#d4af6a" />
+            <ellipse cx="180" cy="96" rx="46" ry="54" fill="#d9b69a" />
+            <path d="M134,82 C138,38 222,38 226,82 C208,62 152,62 134,82 Z" fill="#4a392b" />
+            <path d="M148,80 L171,84 M212,80 L189,84" stroke="#2f2319" stroke-width="4.5" stroke-linecap="round" />
+            <circle cx="160" cy="94" r="4.5" fill="#0f172a" />
+            <circle cx="200" cy="94" r="4.5" fill="#0f172a" />
+            <path d="M146,112 C146,144 214,144 214,112 C202,133 158,133 146,112 Z" fill="#4a392b" />
+            <rect x="144" y="182" width="72" height="24" rx="5" fill="#d4af6a" />
+            <text x="180" y="199" text-anchor="middle" font-size="11.5" font-weight="800" fill="#090a0d">VIP-049</text>
+          </svg>
+        </div>
+
+        <div class="card-body">
+          <div class="role">VIP Refakat &amp; Protokol</div>
+          <h2>Obrobsu Alperen</h2>
+          <p class="desc">
+            Kapalı devre VIP akşam organizasyonları, seyahat eşliği ve yüksek gizlilikli
+            görüşme yönetimi.
+          </p>
+
+          <ul class="specs">
+            <li><span>Referans</span><strong>#OA-049</strong></li>
+            <li><span>Statü</span><strong>VIP Kadro</strong></li>
+            <li><span>Lokasyon</span><strong>Özel Paket</strong></li>
+          </ul>
+
+          <div class="tariff">
+            <span class="amount">32.000 ₺</span>
+            <span class="sub">VIP gece paketi</span>
+          </div>
+
+          <button
+            type="button"
+            class="cta trigger-boom"
+            data-code="DOSYA #OA-049 • VIP GİZLİLİK ONAYI GEREKLİ"
+            data-expert="Obrobsu Alperen (VIP)"
+            data-tariff="32.000 ₺"
+          >
+            VIP Partneri Seç
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- 9 SORULUK GİZLİLİK SÖZLEŞMESİ -->
+  <dialog id="ndaDialog" class="nda-dialog">
+    <div class="nda-head">
+      <div>
+        <div id="ndaCode" class="nda-code"></div>
+        <h2 id="ndaTitle">Gizlilik ve Protokol Sözleşmesi (9 Madde)</h2>
+      </div>
+      <span id="ndaTariff" style="color:var(--accent);font-weight:700;font-size:15px;"></span>
+    </div>
+
+    <form id="ndaForm" method="dialog">
+      <div id="ndaQuestions" class="nda-body"></div>
+      <div class="nda-foot">
+        <div id="ndaStatus" class="nda-status">Devam etmek için 9 sorunun tamamını yanıtlayın.</div>
+        <div class="nda-actions">
+          <button type="button" id="ndaCancel" class="btn-ghost">İptal</button>
+          <button type="submit" id="ndaSubmit" class="btn-submit">Sözleşmeyi İmzala</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>Atelier Privé • Gizli Partner Bürosu</span>
+      <span>Ref: AP-2026-TR</span>
+    </div>
+  </footer>
+
+  <script>
+    const NDA_QUESTIONS = [
+      "1. Partner kimliği, dosya kodu ve buluşma detayları üçüncü kişilerle paylaşılmayacak mı?",
+      "2. Davet öncesi veya sırasında ses/görüntü kaydı alınmayacağını kabul ediyor musunuz?",
+      "3. Talep edilen tarife ve provizyon tutarının tek taraflı iptal edilmeyeceğini onaylıyor musunuz?",
+      "4. Randevu saatinden en az 15 dakika önce teyit verecek misiniz?",
+      "5. Mekân ve konuk iletişiminde büro gizlilik kuralları dışına çıkılmayacak mı?",
+      "6. Program değişikliğinde son koordinasyon yetkisinin ajansa ait olduğunu kabul ediyor musunuz?",
+      "7. Giriş kartı ve davet listesi sorumluluğunun talep sahibinde olduğunu onaylıyor musunuz?",
+      "8. Gizlilik ihlali durumunda dosya kaydının derhal askıya alınmasını kabul ediyor musunuz?",
+      "9. İşbu 9 maddelik gizlilik taahhüdünün elektronik onay ile yürürlüğe girdiğini onaylıyor musunuz?"
+    ];
+
+    const entryGate = document.getElementById("entryGate");
+    const enterGalleryBtn = document.getElementById("enterGalleryBtn");
+    const reopenGateBtn = document.getElementById("reopenGateBtn");
+
+    const ndaDialog = document.getElementById("ndaDialog");
+    const ndaQuestionsEl = document.getElementById("ndaQuestions");
+    const ndaCodeEl = document.getElementById("ndaCode");
+    const ndaTitleEl = document.getElementById("ndaTitle");
+    const ndaTariffEl = document.getElementById("ndaTariff");
+    const ndaStatusEl = document.getElementById("ndaStatus");
+    const ndaForm = document.getElementById("ndaForm");
+    const ndaCancel = document.getElementById("ndaCancel");
+    const ndaSubmit = document.getElementById("ndaSubmit");
+
+    const flash = document.getElementById("flashOverlay");
+    const canvas = document.getElementById("fxCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let activeExpert = "";
+    let activeTariff = "";
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function playBoom() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ac = new AudioCtx();
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(185, ac.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(26, ac.currentTime + 0.36);
+        gain.gain.setValueAtTime(0.45, ac.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.4);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start();
+        osc.stop(ac.currentTime + 0.42);
+      } catch (_) {}
+    }
+
+    let particles = [];
+    let rafId = null;
+
+    function burst(x, y) {
+      const palette = ["#dc2626", "#f59e0b", "#d4af6a", "#ffffff", "#fb7185"];
+      for (let i = 0; i < 85; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 4 + Math.random() * 16;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: 3 + Math.random() * 8,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          life: 1
+        });
+      }
+      if (!rafId) tick();
+    }
+
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter((p) => p.life > 0.02);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.28;
+        p.life *= 0.93;
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0
